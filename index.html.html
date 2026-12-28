@@ -1,0 +1,3192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Coach Maya — Student Soft Skills Trainer</title>
+  <style>
+    /* =====================================================================
+       1. DESIGN TOKENS & RESET (100% OFFLINE — NO EXTERNAL CDNS/FONTS)
+       ===================================================================== */
+    :root {
+      --teal: #0f766e;
+      --teal-dark: #115e59;
+      --teal-deep: #134e4a;
+      --teal-soft: #f0fdfa;
+      --teal-border: #99f6e4;
+      --amber: #f59e0b;
+      --amber-dark: #b45309;
+      --amber-soft: #fffbeb;
+      --amber-border: #fcd34d;
+      --emerald: #059669;
+      --emerald-soft: #ecfdf5;
+      --emerald-border: #6ee7b7;
+      --rose: #dc2626;
+      --rose-soft: #fef2f2;
+      --rose-border: #fecaca;
+      --bg-page: #f0f4f4;
+      --bg-card: #ffffff;
+      --bg-muted: #f8fafc;
+      --border: #e2e8f0;
+      --text-main: #0f172a;
+      --text-sub: #475569;
+      --text-muted: #64748b;
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
+      --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.08);
+      --shadow-lg: 0 18px 42px rgba(15, 23, 42, 0.14);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: var(--bg-page);
+      color: var(--text-main);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      font-size: 15px;
+      line-height: 1.45;
+    }
+
+    button, select, input, textarea {
+      font-family: inherit;
+      font-size: inherit;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      background: none;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* =====================================================================
+       2. APP SHELL (MOBILE-FIRST, 100dvh, max-width 640px)
+       ===================================================================== */
+    .app-shell {
+      position: relative;
+      width: 100%;
+      max-width: 640px;
+      height: 100vh;
+      height: 100dvh;
+      margin: 0 auto;
+      background: var(--bg-card);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: var(--shadow-lg);
+    }
+
+    @media (min-width: 660px) {
+      body {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 12px;
+      }
+      .app-shell {
+        height: calc(100dvh - 24px);
+        border-radius: 24px;
+        border: 1px solid #cbd5e1;
+      }
+    }
+
+    /* =====================================================================
+       3. HEADER & ACTIVE MODULE BANNER
+       ===================================================================== */
+    .app-header {
+      background: linear-gradient(135deg, var(--teal) 0%, var(--teal-dark) 100%);
+      color: #ffffff;
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-shrink: 0;
+      z-index: 10;
+    }
+
+    .header-brand {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      min-width: 0;
+    }
+
+    .brand-avatar {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      flex-shrink: 0;
+    }
+
+    .brand-meta {
+      min-width: 0;
+    }
+
+    .brand-title {
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      line-height: 1.15;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .brand-student {
+      font-size: 12px;
+      color: rgba(255, 255, 255, 0.9);
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .hdr-btn {
+      min-height: 38px;
+      padding: 6px 10px;
+      border-radius: 11px;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: background 0.15s, transform 0.1s;
+    }
+
+    .hdr-btn:hover {
+      background: rgba(255, 255, 255, 0.25);
+    }
+
+    .hdr-btn:active {
+      transform: scale(0.96);
+    }
+
+    .module-banner {
+      background: var(--teal-soft);
+      border-bottom: 1px solid var(--teal-border);
+      padding: 8px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .module-banner-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .module-badge {
+      background: var(--teal);
+      color: #ffffff;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 8px;
+      flex-shrink: 0;
+      letter-spacing: 0.02em;
+    }
+
+    .module-title-text {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--teal-deep);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .banner-link-btn {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--teal);
+      text-decoration: underline;
+      flex-shrink: 0;
+      padding: 4px 6px;
+    }
+
+    /* Troubleshooting Banner */
+    .tts-banner {
+      background: var(--amber-soft);
+      border-bottom: 1.5px solid var(--amber-border);
+      padding: 8px 12px;
+      font-size: 12px;
+      line-height: 1.4;
+      color: #78350f;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    /* =====================================================================
+       4. CHAT FEED & MESSAGES
+       ===================================================================== */
+    .chat-feed {
+      flex: 1;
+      overflow-y: auto;
+      overflow-x: hidden;
+      padding: 14px 12px 18px;
+      background: #f5f9f9;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      scroll-behavior: smooth;
+    }
+
+    .msg-row {
+      display: flex;
+      flex-direction: column;
+      max-width: 100%;
+    }
+
+    .msg-row.coach {
+      align-items: flex-start;
+    }
+
+    .msg-row.student {
+      align-items: flex-end;
+    }
+
+    .coach-bubble {
+      background: #ffffff;
+      border: 1px solid #d9e6e5;
+      border-radius: 18px 18px 18px 6px;
+      padding: 12px 14px;
+      max-width: 92%;
+      box-shadow: var(--shadow-sm);
+      color: var(--text-main);
+      font-size: 14.5px;
+      line-height: 1.5;
+    }
+
+    .coach-bubble-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 6px;
+    }
+
+    .coach-label {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--teal);
+    }
+
+    .listen-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--teal-soft);
+      border: 1px solid var(--teal-border);
+      color: var(--teal-dark);
+      font-size: 11.5px;
+      font-weight: 700;
+      min-height: 30px;
+      transition: background 0.15s, transform 0.1s;
+    }
+
+    .listen-pill:hover {
+      background: #ccfbf1;
+    }
+
+    .listen-pill:active {
+      transform: scale(0.95);
+    }
+
+    .listen-pill.speaking {
+      background: var(--teal);
+      border-color: var(--teal);
+      color: #ffffff;
+    }
+
+    .student-bubble {
+      background: linear-gradient(135deg, var(--teal) 0%, var(--teal-dark) 100%);
+      color: #ffffff;
+      border-radius: 18px 18px 6px 18px;
+      padding: 11px 14px;
+      max-width: 88%;
+      box-shadow: 0 3px 10px rgba(15, 118, 110, 0.22);
+      font-size: 14.5px;
+      line-height: 1.45;
+      word-wrap: break-word;
+    }
+
+    /* =====================================================================
+       5. FEEDBACK CARD, POLISH CHECK & BEST WAYS TO SAY IT
+       ===================================================================== */
+    .feedback-card {
+      width: 100%;
+      background: #ffffff;
+      border: 1px solid #d5e3e2;
+      border-radius: 18px;
+      padding: 14px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .fb-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .fb-score-wrap {
+      display: flex;
+      align-items: baseline;
+      gap: 4px;
+    }
+
+    .fb-score-num {
+      font-size: 24px;
+      font-weight: 900;
+      color: var(--teal-dark);
+      line-height: 1;
+    }
+
+    .fb-score-den {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .fb-badge {
+      padding: 4px 11px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 800;
+      border: 1px solid transparent;
+    }
+
+    .fb-badge.excellent {
+      background: var(--emerald-soft);
+      border-color: var(--emerald-border);
+      color: #065f46;
+    }
+
+    .fb-badge.good {
+      background: var(--teal-soft);
+      border-color: var(--teal-border);
+      color: var(--teal-dark);
+    }
+
+    .fb-badge.practice {
+      background: var(--amber-soft);
+      border-color: var(--amber-border);
+      color: #92400e;
+    }
+
+    .criteria-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+    }
+
+    .criteria-box {
+      background: var(--bg-muted);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 7px 4px;
+      text-align: center;
+    }
+
+    .criteria-label {
+      font-size: 9.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      color: var(--text-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .criteria-val {
+      font-size: 13.5px;
+      font-weight: 800;
+      color: var(--text-main);
+      margin-top: 2px;
+    }
+
+    .fb-tip {
+      font-size: 13px;
+      line-height: 1.45;
+      color: var(--text-sub);
+      background: #f8fafc;
+      border-left: 3.5px solid var(--teal);
+      border-radius: 8px;
+      padding: 8px 10px;
+    }
+
+    .fb-tip strong {
+      color: var(--text-main);
+    }
+
+    /* Polish Check Box */
+    .polish-card {
+      background: #fff7ed;
+      border: 1.5px solid #fdba74;
+      border-radius: 14px;
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .polish-title {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: #9a3412;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .polish-issues {
+      list-style: disc;
+      padding-left: 16px;
+      font-size: 12.5px;
+      color: #7c2d12;
+      line-height: 1.4;
+    }
+
+    .polish-suggestion {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #065f46;
+      background: #ecfdf5;
+      border: 1px solid #a7f3d0;
+      border-radius: 9px;
+      padding: 6px 9px;
+      line-height: 1.4;
+    }
+
+    /* Best Ways To Say It Section */
+    .best-ways-box {
+      background: var(--amber-soft);
+      border: 1.5px solid var(--amber-border);
+      border-radius: 15px;
+      padding: 11px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .best-ways-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .best-ways-title {
+      font-size: 11.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: #92400e;
+    }
+
+    .hear-all-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: #ffffff;
+      border: 1.5px solid #f59e0b;
+      color: #92400e;
+      font-size: 11.5px;
+      font-weight: 800;
+      min-height: 32px;
+      transition: background 0.15s, transform 0.1s;
+    }
+
+    .hear-all-btn:hover {
+      background: #fef3c7;
+    }
+
+    .hear-all-btn:active {
+      transform: scale(0.96);
+    }
+
+    .hear-all-btn.speaking {
+      background: #d97706;
+      border-color: #d97706;
+      color: #ffffff;
+    }
+
+    .best-way-item {
+      background: #ffffff;
+      border: 1px solid #fde68a;
+      border-radius: 12px;
+      padding: 9px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .best-way-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .best-way-label {
+      font-size: 10.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      color: var(--teal-dark);
+      background: var(--teal-soft);
+      border: 1px solid var(--teal-border);
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    .best-way-text {
+      font-size: 13.5px;
+      color: var(--text-main);
+      font-style: italic;
+      line-height: 1.45;
+    }
+
+    /* What Next Action Card */
+    .next-card {
+      width: 100%;
+      background: var(--teal-soft);
+      border: 1.5px solid var(--teal-border);
+      border-radius: 16px;
+      padding: 12px;
+    }
+
+    .next-title {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--teal-deep);
+      margin-bottom: 9px;
+    }
+
+    .next-actions {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+
+    @media (min-width: 480px) {
+      .next-actions {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    .next-btn {
+      min-height: 44px;
+      padding: 8px 10px;
+      border-radius: 12px;
+      font-size: 12.5px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      transition: transform 0.1s, opacity 0.15s;
+      text-align: center;
+    }
+
+    .next-btn:active {
+      transform: scale(0.96);
+    }
+
+    .next-btn.primary {
+      background: var(--teal);
+      color: #ffffff;
+    }
+
+    .next-btn.secondary {
+      background: #ffffff;
+      color: var(--teal-dark);
+      border: 1.5px solid var(--teal-border);
+    }
+
+    .next-btn.neutral {
+      background: #ffffff;
+      color: var(--text-sub);
+      border: 1.5px solid #cbd5e1;
+    }
+
+    .next-btn.danger {
+      background: var(--rose-soft);
+      color: var(--rose);
+      border: 1.5px solid var(--rose-border);
+    }
+
+    /* =====================================================================
+       6. HINT DRAWER & BOTTOM INPUT BAR
+       ===================================================================== */
+    .hint-drawer {
+      background: #fffbeb;
+      border-top: 1.5px solid var(--amber-border);
+      padding: 10px 12px;
+      flex-shrink: 0;
+      max-height: 185px;
+      overflow-y: auto;
+    }
+
+    .hint-drawer-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 4px;
+    }
+
+    .hint-title {
+      font-size: 11.5px;
+      font-weight: 800;
+      color: #92400e;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .hint-text {
+      font-size: 12.5px;
+      color: #78350f;
+      margin-bottom: 8px;
+      line-height: 1.4;
+    }
+
+    .vocab-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .vocab-chip {
+      background: #ffffff;
+      border: 1px solid #f59e0b;
+      color: #92400e;
+      border-radius: 999px;
+      padding: 5px 10px;
+      font-size: 12px;
+      font-weight: 700;
+      min-height: 32px;
+    }
+
+    .vocab-chip:active {
+      background: #fef3c7;
+    }
+
+    .voice-notice {
+      background: var(--rose-soft);
+      border-top: 1px solid var(--rose-border);
+      color: #991b1b;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 12px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .composer {
+      background: #ffffff;
+      border-top: 1px solid var(--border);
+      padding: 9px 10px calc(9px + env(safe-area-inset-bottom, 0px));
+      display: flex;
+      align-items: flex-end;
+      gap: 7px;
+      flex-shrink: 0;
+    }
+
+    .icon-btn {
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      flex-shrink: 0;
+      transition: transform 0.1s, background 0.15s;
+    }
+
+    .icon-btn:active {
+      transform: scale(0.94);
+    }
+
+    .mic-btn {
+      background: var(--teal);
+      color: #ffffff;
+      box-shadow: 0 3px 10px rgba(15, 118, 110, 0.28);
+    }
+
+    .mic-btn.listening {
+      background: var(--rose);
+      animation: micPulse 1.1s infinite;
+    }
+
+    @keyframes micPulse {
+      0% { box-shadow: 0 0 0 0 rgba(220, 38, 38, 0.5); }
+      70% { box-shadow: 0 0 0 11px rgba(220, 38, 38, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(220, 38, 38, 0); }
+    }
+
+    .hint-toggle-btn {
+      background: var(--amber-soft);
+      border: 1.5px solid var(--amber-border);
+      color: #92400e;
+    }
+
+    .input-wrap {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .chat-input {
+      width: 100%;
+      min-height: 44px;
+      max-height: 112px;
+      padding: 10px 12px;
+      border-radius: 14px;
+      border: 1.5px solid #cbd5e1;
+      background: #f8fafc;
+      color: var(--text-main);
+      font-size: 14px;
+      line-height: 1.4;
+      resize: none;
+      outline: none;
+    }
+
+    .chat-input:focus {
+      border-color: var(--teal);
+      background: #ffffff;
+    }
+
+    .send-btn {
+      background: var(--teal-dark);
+      color: #ffffff;
+      font-size: 16px;
+      font-weight: 800;
+    }
+
+    /* =====================================================================
+       7. OVERLAYS & MODALS (START, VOICE, MODULES, EXIT SUMMARY)
+       ===================================================================== */
+    .overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 40;
+      background: rgba(15, 23, 42, 0.58);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+      overflow-y: auto;
+    }
+
+    .overlay.light-bg {
+      background: linear-gradient(180deg, #f0fdfa 0%, #f1f5f9 100%);
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 440px;
+      max-height: 92%;
+      overflow-y: auto;
+      background: #ffffff;
+      border: 1px solid #dbe4e3;
+      border-radius: 24px;
+      padding: 20px 18px;
+      box-shadow: var(--shadow-lg);
+      display: flex;
+      flex-direction: column;
+      gap: 13px;
+    }
+
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 10px;
+    }
+
+    .modal-title {
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    .close-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 999px;
+      background: #f1f5f9;
+      color: var(--text-sub);
+      font-weight: 800;
+      font-size: 15px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .start-hero {
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .hero-icon {
+      width: 60px;
+      height: 60px;
+      border-radius: 20px;
+      background: linear-gradient(135deg, var(--teal) 0%, var(--teal-dark) 100%);
+      color: #ffffff;
+      font-size: 30px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 8px 18px rgba(15, 118, 110, 0.28);
+    }
+
+    .hero-title {
+      font-size: 22px;
+      font-weight: 900;
+      color: var(--teal-deep);
+      letter-spacing: -0.02em;
+    }
+
+    .hero-sub {
+      font-size: 13px;
+      color: var(--text-sub);
+      max-width: 330px;
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .field-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 9px;
+    }
+
+    .field-label {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-sub);
+    }
+
+    .field-select {
+      width: 100%;
+      min-height: 44px;
+      padding: 8px 10px;
+      border-radius: 12px;
+      border: 1.5px solid #cbd5e1;
+      background: #f8fafc;
+      color: var(--text-main);
+      font-size: 13px;
+      font-weight: 600;
+      outline: none;
+    }
+
+    .field-select:focus {
+      border-color: var(--teal);
+    }
+
+    .start-btn {
+      width: 100%;
+      min-height: 48px;
+      padding: 12px 16px;
+      border-radius: 15px;
+      background: linear-gradient(135deg, var(--teal) 0%, var(--teal-dark) 100%);
+      color: #ffffff;
+      font-size: 15px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: 0 6px 16px rgba(15, 118, 110, 0.3);
+      animation: startPulse 1.9s infinite;
+    }
+
+    @keyframes startPulse {
+      0% { box-shadow: 0 0 0 0 rgba(15, 118, 110, 0.45); }
+      70% { box-shadow: 0 0 0 11px rgba(15, 118, 110, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(15, 118, 110, 0); }
+    }
+
+    .test-btn {
+      width: 100%;
+      min-height: 44px;
+      padding: 10px 14px;
+      border-radius: 13px;
+      background: var(--amber-soft);
+      border: 1.5px solid var(--amber-border);
+      color: #92400e;
+      font-size: 13.5px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .status-pill {
+      padding: 8px 11px;
+      border-radius: 12px;
+      font-size: 12px;
+      font-weight: 700;
+      line-height: 1.35;
+      text-align: center;
+      border: 1.5px solid #cbd5e1;
+      background: #f8fafc;
+      color: var(--text-sub);
+    }
+
+    .status-pill.ok {
+      background: var(--emerald-soft);
+      border-color: var(--emerald-border);
+      color: #065f46;
+    }
+
+    .status-pill.warn {
+      background: var(--amber-soft);
+      border-color: var(--amber-border);
+      color: #92400e;
+    }
+
+    .help-details {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 8px 11px;
+      font-size: 12px;
+      color: var(--text-sub);
+    }
+
+    .help-details summary {
+      font-weight: 700;
+      color: var(--teal-dark);
+      cursor: pointer;
+    }
+
+    .help-details ul {
+      margin-top: 6px;
+      padding-left: 16px;
+      line-height: 1.45;
+    }
+
+    /* Module Picker List */
+    .modules-list {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      overflow-y: auto;
+      max-height: 62vh;
+      padding-right: 2px;
+    }
+
+    .mod-item {
+      width: 100%;
+      min-height: 48px;
+      padding: 10px 12px;
+      border-radius: 13px;
+      border: 1.5px solid var(--border);
+      background: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      text-align: left;
+    }
+
+    .mod-item.active {
+      border-color: var(--teal);
+      background: var(--teal-soft);
+    }
+
+    .mod-item-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .mod-num {
+      font-size: 11px;
+      font-weight: 800;
+      background: #e2e8f0;
+      color: var(--text-main);
+      padding: 3px 7px;
+      border-radius: 7px;
+      flex-shrink: 0;
+    }
+
+    .mod-item.active .mod-num {
+      background: var(--teal);
+      color: #ffffff;
+    }
+
+    .mod-name {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-main);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .mod-score {
+      font-size: 11.5px;
+      font-weight: 800;
+      color: var(--emerald);
+      flex-shrink: 0;
+    }
+
+    /* Exit Summary Stats */
+    .summary-stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 9px;
+    }
+
+    .stat-box {
+      background: var(--teal-soft);
+      border: 1px solid var(--teal-border);
+      border-radius: 14px;
+      padding: 11px;
+      text-align: center;
+    }
+
+    .stat-val {
+      font-size: 22px;
+      font-weight: 900;
+      color: var(--teal-dark);
+    }
+
+    .stat-lbl {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-sub);
+      text-transform: uppercase;
+    }
+
+    .badges-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .earned-badge {
+      background: var(--amber-soft);
+      border: 1px solid var(--amber-border);
+      color: #92400e;
+      font-size: 11.5px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .summary-list {
+      max-height: 180px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .summary-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12.5px;
+      padding: 6px 9px;
+      border-radius: 9px;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- =================================================================
+         HEADER
+         ================================================================= -->
+    <header class="app-header">
+      <div class="header-brand">
+        <div class="brand-avatar">🎓</div>
+        <div class="brand-meta">
+          <div class="brand-title">Coach Maya</div>
+          <div class="brand-student">
+            <span>👤</span>
+            <span id="header-student-name">Welcome</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <button id="open-modules-btn" class="hdr-btn" type="button" title="Pick Module">
+          <span>📚</span>
+          <span id="header-progress">(0/20)</span>
+        </button>
+        <button id="open-voice-btn" class="hdr-btn" type="button" title="Voice Settings">
+          <span>🔊</span>
+          <span>Voice</span>
+        </button>
+        <button id="header-exit-btn" class="hdr-btn" type="button" title="Exit Program">
+          <span>🚪</span>
+          <span>Exit</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Active Module Banner -->
+    <div id="module-banner" class="module-banner hidden">
+      <div class="module-banner-left">
+        <span id="banner-mod-num" class="module-badge">M1</span>
+        <span id="banner-mod-title" class="module-title-text">Conversation about my emotions</span>
+      </div>
+      <button id="banner-pick-btn" class="banner-link-btn" type="button">Pick Module</button>
+    </div>
+
+    <!-- TTS Troubleshoot Banner -->
+    <div id="tts-troubleshoot-banner" class="tts-banner hidden">
+      <span>
+        ⚠️ <strong>Can't hear Coach Maya?</strong> Your device's voice reader may be blocked in this viewer. Open in Chrome/Edge or check Phone Settings → Text-to-Speech.
+      </span>
+      <button id="dismiss-tts-banner" type="button" style="font-weight:800; color:#92400e;">✕</button>
+    </div>
+
+    <!-- Chat Feed -->
+    <main id="chat-feed" class="chat-feed"></main>
+
+    <!-- Hint Drawer -->
+    <section id="hint-drawer" class="hint-drawer hidden">
+      <div class="hint-drawer-top">
+        <span class="hint-title">💡 Helpful Hint</span>
+        <button id="close-hint-btn" type="button" style="font-size:12px; font-weight:800; color:#92400e;">Close ✕</button>
+      </div>
+      <p id="hint-text" class="hint-text"></p>
+      <div id="vocab-chips" class="vocab-chips"></div>
+    </section>
+
+    <!-- Voice/STT Notice -->
+    <div id="voice-notice" class="voice-notice hidden">
+      <span id="voice-notice-text"></span>
+      <button id="close-voice-notice" type="button" style="font-weight:800; color:#991b1b;">✕</button>
+    </div>
+
+    <!-- Bottom Input Bar -->
+    <footer class="composer">
+      <button id="mic-btn" class="icon-btn mic-btn" type="button" title="Tap to Speak" aria-label="Tap to Speak">
+        🎤
+      </button>
+      <div class="input-wrap">
+        <textarea
+          id="user-input"
+          class="chat-input"
+          rows="1"
+          placeholder="Tap the mic to speak, or type your answer..."
+        ></textarea>
+      </div>
+      <button id="hint-toggle-btn" class="icon-btn hint-toggle-btn" type="button" title="Show Hint" aria-label="Show Hint">
+        💡
+      </button>
+      <button id="send-btn" class="icon-btn send-btn" type="button" title="Send Answer" aria-label="Send Answer">
+        ➤
+      </button>
+    </footer>
+
+    <!-- =================================================================
+         START OVERLAY
+         ================================================================= -->
+    <div id="start-overlay" class="overlay light-bg">
+      <div class="modal-card">
+        <div class="start-hero">
+          <div class="hero-icon">🎓</div>
+          <h1 class="hero-title">Coach Maya</h1>
+          <p class="hero-sub">Student Soft Skills &amp; Spoken English Trainer — 20 practical modules with instant voice coaching.</p>
+        </div>
+
+        <div class="field-group">
+          <label for="voice-select" class="field-label">Coach Voice</label>
+          <select id="voice-select" class="field-select">
+            <option value="__auto_en-IN_female">🇮🇳 Indian Girl / Female (en-IN) — Recommended</option>
+          </select>
+        </div>
+
+        <div class="field-row">
+          <div class="field-group">
+            <label for="tone-select" class="field-label">Voice Tone</label>
+            <select id="tone-select" class="field-select">
+              <option value="1.08" selected>Warm Girl (1.08)</option>
+              <option value="1.16">Bright Girl (1.16)</option>
+              <option value="1.00">Natural Female (1.00)</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label for="speed-select" class="field-label">Speech Speed</label>
+            <select id="speed-select" class="field-select">
+              <option value="0.85">0.85x Slow</option>
+              <option value="0.94" selected>0.94x Natural</option>
+              <option value="1.10">1.10x Brisk</option>
+            </select>
+          </div>
+        </div>
+
+        <button id="start-session-btn" class="start-btn" type="button">
+          <span>🔊</span>
+          <span>Tap to Start Audio Session</span>
+        </button>
+
+        <button id="test-speaker-btn" class="test-btn" type="button">
+          <span>🔔</span>
+          <span>Test Speaker</span>
+        </button>
+
+        <div id="active-voice-pill" class="status-pill">
+          🎙️ Detecting Indian English (en-IN) voices...
+        </div>
+
+        <div id="start-tts-warning" class="status-pill warn hidden">
+          ⚠️ Voice reader unavailable in this viewer. Open in Chrome or Microsoft Edge for audio.
+        </div>
+
+        <details class="help-details">
+          <summary>Still hearing a British voice?</summary>
+          <ul>
+            <li><strong>Android:</strong> Settings → Text-to-speech output → Google Speech Services → Install voice data → <em>English (India)</em>.</li>
+            <li><strong>iPhone / iPad:</strong> Settings → Accessibility → Spoken Content → Voices → English → <em>India</em>.</li>
+            <li><strong>Windows / PC:</strong> Open this file in <strong>Microsoft Edge</strong> for the built-in <em>Neerja (en-IN)</em> voice, or install English (India) in Windows Settings → Time &amp; Language → Speech.</li>
+          </ul>
+        </details>
+      </div>
+    </div>
+
+    <!-- =================================================================
+         QUICK VOICE SETTINGS MODAL
+         ================================================================= -->
+    <div id="voice-modal" class="overlay hidden">
+      <div class="modal-card">
+        <div class="modal-head">
+          <h2 class="modal-title">🔊 Voice Settings</h2>
+          <button id="close-voice-modal" class="close-btn" type="button">✕</button>
+        </div>
+
+        <div class="field-group">
+          <label for="modal-voice-select" class="field-label">Coach Voice</label>
+          <select id="modal-voice-select" class="field-select">
+            <option value="__auto_en-IN_female">🇮🇳 Indian Girl / Female (en-IN) — Recommended</option>
+          </select>
+        </div>
+
+        <div class="field-row">
+          <div class="field-group">
+            <label for="modal-tone-select" class="field-label">Voice Tone</label>
+            <select id="modal-tone-select" class="field-select">
+              <option value="1.08">Warm Girl (1.08)</option>
+              <option value="1.16">Bright Girl (1.16)</option>
+              <option value="1.00">Natural Female (1.00)</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label for="modal-speed-select" class="field-label">Speech Speed</label>
+            <select id="modal-speed-select" class="field-select">
+              <option value="0.85">0.85x Slow</option>
+              <option value="0.94">0.94x Natural</option>
+              <option value="1.10">1.10x Brisk</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="modal-voice-pill" class="status-pill">
+          🎙️ Active voice: OS default (en-IN)
+        </div>
+
+        <div class="field-row">
+          <button id="modal-test-btn" class="test-btn" type="button">🔔 Test Voice</button>
+          <button id="modal-done-btn" class="next-btn primary" type="button">Done</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- =================================================================
+         MODULES PICKER MODAL (ALL 20)
+         ================================================================= -->
+    <div id="modules-modal" class="overlay hidden">
+      <div class="modal-card">
+        <div class="modal-head">
+          <h2 class="modal-title">📚 Choose a Module (20)</h2>
+          <button id="close-modules-modal" class="close-btn" type="button">✕</button>
+        </div>
+        <div id="modules-list" class="modules-list"></div>
+      </div>
+    </div>
+
+    <!-- =================================================================
+         EXIT & SESSION SUMMARY SCREEN
+         ================================================================= -->
+    <div id="exit-overlay" class="overlay light-bg hidden">
+      <div class="modal-card">
+        <div class="start-hero">
+          <div class="hero-icon">🌟</div>
+          <h2 id="exit-title" class="hero-title">Great Job Today!</h2>
+          <p id="exit-subtitle" class="hero-sub">Here is your soft skills training summary.</p>
+        </div>
+
+        <div class="summary-stats">
+          <div class="stat-box">
+            <div id="stat-completed" class="stat-val">0/20</div>
+            <div class="stat-lbl">Completed</div>
+          </div>
+          <div class="stat-box">
+            <div id="stat-average" class="stat-val">0.0/10</div>
+            <div class="stat-lbl">Average Score</div>
+          </div>
+        </div>
+
+        <div id="badges-section" class="field-group hidden">
+          <span class="field-label">Badges Earned</span>
+          <div id="badges-wrap" class="badges-wrap"></div>
+        </div>
+
+        <div class="field-group">
+          <span class="field-label">Module Breakdown</span>
+          <div id="summary-list" class="summary-list"></div>
+        </div>
+
+        <button id="restart-session-btn" class="start-btn" type="button" style="animation:none;">
+          <span>🔄</span>
+          <span>Start New Session</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /*************************************************************************
+     * 1. ALL 20 SOFT SKILLS MODULES (EXACT TITLES, ORDER & 3 BEST WAYS EACH)
+     *************************************************************************/
+    const MODULES = [
+      {
+        id: 1,
+        code: "M1",
+        title: "Conversation about my emotions",
+        evalMode: "emotion",
+        prompt: "Hi {{name}}! Let's start with something meaningful. How are you feeling today, and why are you feeling that way?",
+        hint: "Name a clear feeling word (like happy, proud, calm, or tired) and add 'because' to explain the reason.",
+        vocabChips: ["I am feeling proud", "very happy", "because I completed", "relieved", "grateful today"],
+        keywords: ["feel", "feeling", "happy", "proud", "excited", "calm", "tired", "sad", "nervous", "relieved", "grateful", "because", "work", "today", "good"],
+        bestWays: [
+          {
+            label: "Natural & Everyday",
+            text: "I am feeling really happy and relieved today because I finally completed all my pending work."
+          },
+          {
+            label: "Expressive & Clear",
+            text: "I am feeling very proud of myself today because I stayed focused and finished my work on time."
+          },
+          {
+            label: "Polite & Professional",
+            text: "Thank you for asking! I am feeling positive and motivated today, especially after completing my tasks well."
+          }
+        ]
+      },
+      {
+        id: 2,
+        code: "M2",
+        title: "Asking for time",
+        evalMode: "polite_request",
+        prompt: "Imagine you are at a busy railway station and your phone battery is dead, {{name}}. How would you politely ask a stranger for the time?",
+        hint: "Start with 'Excuse me', ask politely using 'could you please', and finish with 'thank you'.",
+        vocabChips: ["Excuse me", "could you please", "tell me the time", "I would appreciate it", "Thank you so much"],
+        keywords: ["excuse", "please", "time", "could", "would", "thank", "sorry", "tell"],
+        bestWays: [
+          {
+            label: "Natural & Everyday",
+            text: "Excuse me, could you please tell me the time? My phone battery just died."
+          },
+          {
+            label: "Expressive & Clear",
+            text: "Excuse me, sorry to bother you. Could you please check and tell me what time it is right now? Thank you!"
+          },
+          {
+            label: "Polite & Professional",
+            text: "Pardon me, would you mind telling me the current time? I really appreciate your help. Thank you very much."
+          }
+        ]
+      },
+      {
+        id: 3,
+        code: "M3",
+        title: "Ordering a meal",
+        evalMode: "polite_request",
+        prompt: "You are at a cafe with a friend, {{name}}. The waiter comes to your table. How would you politely order a meal and a drink?",
+        hint: "Use polite ordering phrases like 'I would like to order', 'please', and thank the waiter at the end.",
+        vocabChips: ["Excuse me", "I would like", "veg sandwich", "cold coffee", "please", "thank you"],
+        keywords: ["order", "would like", "could i have", "please", "thank", "meal", "food", "water", "coffee", "tea", "sandwich", "menu"],
+        bestWays: [
+          {
+            label: "Natural & Everyday",
+            text: "Hi, could I please have a veg grilled sandwich and a cold coffee? Thank you."
+          },
+          {
+            label: "Expressive & Clear",
+            text: "Excuse me, I would like to order one paneer roll and a glass of fresh lime water, less sweet, please."
+          },
+          {
+            label: "Polite & Professional",
+            text: "Good afternoon. May I please place an order for a masala dosa and a filter coffee? Thank you very much."
+          }
+        ]
+      },
+      {
+        id: 4,
+        code: "M4",
+        title: "Talking about my favourite things",
+        evalMode: "personal",
+        prompt: "I'd love to know you better, {{name}}! Tell me about one or two of your favourite things—like a hobby, movie, food, or music—and why you enjoy them.",
+        hint: "Say what your favourite thing is, and give one short reason why it makes you happy or relaxed.",
+        vocabChips: ["My favourite", "I really enjoy", "because it helps me", "in my free time", "makes me happy"],
+        keywords: ["favourite", "favorite", "love", "enjoy", "like", "because", "music", "movie", "book", "cricket", "food", "hobby", "relax", "happy"],
+        bestWays: [
+          {
+            label: "Natural & Everyday",
+            text: "My favourite hobby is listening to music because it helps me relax after a long college day."
+          },
+          {
+            label: "Expressive & Clear",
+            text: "I really love playing cricket with my friends on weekends because it keeps me active and brings us together."
+          },
+          {
+            label: "Polite & Professional",
+            text: "In my free time, I enjoy reading biographies and cooking, as both inspire creativity and patience."
+          }
+        ]
+      },
+      {
+        id: 5,
+        code: "M5",
+        title: "Planning a trip and describing a place I visited",
+        evalMode: "story",
+        prompt: "That sounds wonderful, {{name}}! Now tell me about a place you visited that you loved, or a trip you are planning soon.",
+        hint: "Mention the name of the place, who you went with (or plan to go with), and one thing you liked most about it.",
+        vocabChips: ["I visited", "last year", "with my family", "the best part was", "planning to go"],
+        keywords: ["trip", "visit", "visited", "place", "plan", "planning", "family", "friends", "beach", "hills", "beautiful", "enjoyed", "weather", "go"],
+        bestWays: [
+          {
+            label: "Natural & Everyday",
+            text: "Last year I visited Lonavala with my family. The weather was cool and the hills looked beautiful."
+          },
+          {
+            label: "Expressive & Clear",
+            text: "I am planning a weekend trip to Goa with my friends. I am excited to see the beaches and try local food."
+          },
+          {
+            label: "Polite & Professional",
+            text: "One memorable place I visited was Jaipur. I admired its historic forts, vibrant markets, and warm hospitality."
+          }
+        ]
+      },
+      {
+        id: 6,
+        code: "M6",
+        title: "Clearing doubts with a teacher",
+        evalMode: "polite_request",
+        prompt: "You didn't understand one topic from today's lecture, {{name}}. How would you politely approach your teacher after class to clear your doubt?",
+        hint: "Greet the teacher, ask if they have a minute, clearly state what you didn't understand, and say thank you.",
+        vocabChips: ["Excuse me", "Ma'am / Sir", "do you have a minute", "could you please explain", "thank you"],
+        keywords: ["excuse", "ma'am", "sir", "teacher", "doubt", "explain", "understand", "please", "could", "minute", "thank", "topic"],
+        bestWays: [
+          {
+            label: "Natural & Everyday",
+            text: "Excuse me, Ma'am. Could you please explain this topic once more? I didn't fully understand it."
+          },
+          {
+            label: "Expressive & Clear",
+            text: "Hello Sir, do you have two minutes? I have a small doubt in today's formula and would love your help."
+          },
+          {
+            label: "Polite & Professional",
+            text: "Good afternoon, Ma'am. I am sorry to disturb you, could you kindly clarify the last example when you are free? Thank you."
+          }
+        ]
+      },
+      {
+        id: 7,
+        code: "M7",
+        title: "Counselling a friend",
+        evalMode: "empathy",
+        prompt: "Your close friend is feeling stressed and disappointed after doing poorly in an exam, {{name}}. What would you say to comfort and encourage them?",
+        hint: "Show empathy first ('I understand how you feel'), reassure them, and offer positive support or help.",
+        vocabChips: ["I understand", "don't be too hard on yourself", "one exam doesn't define you", "I am here for you", "study together"],
+        keywords: ["understand", "sorry", "feel", "don't worry", "here for you", "together", "better", "next time", "exam", "friend", "help", "support", "strong"],
+        bestWays: [
+          {
+            label: "Natural & Everyday",
+            text: "Hey, I know you are upset, but don't worry too much. One exam doesn't decide your future, and we can study together next time."
+          },
+          {
+            label: "Expressive & Clear",
+            text: "I completely understand how disappointed you feel right now. You worked hard, and I am always here to support you through this."
+          },
+          {
+            label: "Polite & Professional",
+            text: "Please don't be too hard on yourself. Setbacks help us grow stronger, and I would be happy to help you prepare for the next test."
+          }
+        ]
+      },
+      {
+        id: 8,
+        code: "M8",
+        title: "Conversation with a friend over the phone",
+        evalMode: "casual",
+        prompt: "Ring ring! You are calling a friend you haven't spoken to in a while, {{name}}. What would you say to start a warm, friendly phone conversation?",
+        hint: "Greet them warmly, ask how they are doing, and share why you called.",
+        vocabChips: ["Hi! How have you been?", "long time no talk", "just called to catch up", "free this weekend", "hope you're doing well"],
+        keywords: ["hi", "hello", "hey", "how are you", "long time", "call", "called", "catch up", "free", "weekend", "talk", "friend", "well"],
+        bestWays: [
+          {
+            label: "Natural & Everyday",
+            text: "Hey! Long time no talk! How have you been? I just called to catch up and see how you are doing."
+          },
+          {
+            label: "Expressive & Clear",
+            text: "Hi! It's so good to hear your voice. I was thinking about you today—are you free to meet up this weekend?"
+          },
+          {
+            label: "Polite & Professional",
+            text: "Hello! I hope you and your family are doing well. I thought I would give you a quick call to stay in touch."
+          }
+        ]
+      },
+      {
+        id: 9,
+        code: "M9",
+        title: "Asking for directions",
+        evalMode: "polite_request",
+        prompt: "You are near Ghatkopar station in Mumbai and need to reach Shoppers Stop in Andheri (or Siddhivinayak Temple in Dadar), {{name}}. How would you politely ask a local person for directions?",
+        hint: "Start with 'Excuse me', mention your destination clearly, ask which train/metro/bus or turn to take, and say thank you.",
+        vocabChips: ["Excuse me", "how do I reach", "Ghatkopar to Andheri", "which metro/platform", "thank you so much"],
+        keywords: ["excuse", "please", "way", "reach", "directions", "andheri", "shoppers stop", "ghatkopar", "dadar", "siddhivinayak", "metro", "train", "station", "thank", "could"],
+        bestWays: [
+          {
+            label: "Natural & Everyday",
+            text: "Excuse me, could you please tell me how to reach Andheri Shoppers Stop from Ghatkopar station?"
+          },
+          {
+            label: "Expressive & Clear",
+            text: "Excuse me, I am trying to go to Siddhivinayak Temple in Dadar. Which train or exit gate should I take, please?"
+          },
+          {
+            label: "Polite & Professional",
+            text: "Pardon me, would you kindly guide me to the metro line going towards Andheri Shoppers Stop? Thank you very much for your help."
+          }
+        ]
+      },
+      {
+        id: 10,
+        code: "M10",
+        title: "Opening a bank account",
+        evalMode: "polite_request",
+        prompt: "You have walked into a bank branch to open your first savings account, {{name}}. What would you say to the bank executive at the help desk?",
+        hint: "Greet them politely, mention you want to open a savings account, and ask about the required documents.",
+        vocabChips: ["Good morning", "I would like to open", "savings account", "what documents", "please", "thank you"],
+        keywords: ["hello", "good morning", "open", "bank", "account", "savings", "documents", "form", "please", "thank", "could", "help"],
+        bestWays: [
+          {
+            label: "Natural & Everyday",
+            text: "Hello, I want to open a savings account here. Could you please tell me which documents I need?"
+          },
+          {
+            label: "Expressive & Clear",
+            text: "Good morning. I would like to open a new student savings account. Could you guide me through the process and required documents?"
+          },
+          {
+            label: "Polite & Professional",
+            text: "Good afternoon. May I please know the procedure and KYC documents required to open a savings account with your bank? Thank you."
+          }
+        ]
+      },
+      {
+        id: 11,
+        code: "M11",
+        title: "Asking for college forms",
+        evalMode: "polite_request",
+        prompt: "You are at your college admin office, {{name}}. How would you politely ask the clerk for the admission or exam form and check the last date to submit it?",
+        hint: "Say 'Excuse me' or 'Good morning', specify which form you need, ask about the deadline, and thank them.",
+        vocabChips: ["Good morning", "could I please get", "exam / admission form", "last date to submit", "thank you"],
+        keywords: ["excuse", "good morning", "form", "college", "admission", "exam", "submit", "deadline", "last date", "please", "could", "thank"],
+        bestWays: [
+          {
+            label: "Natural & Everyday",
+            text: "Excuse me, could I please get the exam form? Also, what is the last date to submit it?"
+          },
+          {
+            label: "Expressive & Clear",
+            text: "Good morning. I need a college admission form for the next semester. Could you please tell me where and when I should submit it?"
+          },
+          {
+            label: "Polite & Professional",
+            text: "Good morning, Sir. May I kindly request a copy of the examination form along with the submission deadline? Thank you for your assistance."
+          }
+        ]
+      },
+      {
+        id: 12,
+        code: "M12",
+        title: "Asking for a doctor's appointment",
+        evalMode: "polite_request",
+        prompt: "You are calling a clinic because you have had a fever and headache since yesterday, {{name}}. How would you politely ask the receptionist for a doctor's appointment?",
+        hint: "Mention your name or symptoms briefly, ask for an available time slot today or tomorrow, and say thank you.",
+        vocabChips: ["Hello, I would like to book", "doctor's appointment", "available slot today", "fever since yesterday", "thank you"],
+        keywords: ["hello", "appointment", "doctor", "book", "slot", "today", "tomorrow", "fever", "please", "could", "would", "thank", "available"],
+        bestWays: [
+          {
+            label: "Natural & Everyday",
+            text: "Hello, could I please book a doctor's appointment for today? I have had a fever since yesterday."
+          },
+          {
+            label: "Expressive & Clear",
+            text: "Good morning. I am not feeling well and would like to consult the doctor. Is there any slot available this evening, please?"
+          },
+          {
+            label: "Polite & Professional",
+            text: "Good afternoon. I would like to schedule an appointment with Dr. Sharma at the earliest available time. Thank you very much."
+          }
+        ]
+      },
+      {
+        id: 13,
+        code: "M13",
+        title: "Making a plan with friends and family",
+        evalMode: "casual",
+        prompt: "The weekend is coming up, {{name}}! Suggest a fun plan—like dinner, a movie, or a park visit—to your friends or family.",
+        hint: "Suggest an activity, propose a day/time, and ask if everyone is free and excited to join.",
+        vocabChips: ["Are you free", "this Sunday", "let's plan", "dinner or a movie", "what do you think?"],
+        keywords: ["plan", "weekend", "sunday", "saturday", "free", "movie", "dinner", "go", "let's", "family", "friends", "together", "join", "think"],
+        bestWays: [
+          {
+            label: "Natural & Everyday",
+            text: "Hey everyone, are you free this Sunday? Let's go out for dinner and spend some time together."
+          },
+          {
+            label: "Expressive & Clear",
+            text: "I was thinking we could watch the new movie on Saturday evening and grab snacks after. What do you all think?"
+          },
+          {
+            label: "Polite & Professional",
+            text: "It would be lovely to catch up this weekend. Would everyone be available for a family lunch on Sunday at 1 PM?"
+          }
+        ]
+      },
+      {
+        id: 14,
+        code: "M14",
+        title: "Expressing Opinions - 1",
+        evalMode: "opinion",
+        prompt: "Topic: **Online learning vs Classroom learning**. What is your opinion, {{name}}, and why do you prefer one over the other?",
+        hint: "Use phrases like 'In my opinion' or 'I believe', state your choice clearly, and give one reason.",
+        vocabChips: ["In my opinion", "I believe", "classroom learning", "online learning", "because"],
+        keywords: ["opinion", "believe", "think", "prefer", "online", "classroom", "learning", "teacher", "focus", "flexible", "because", "better"],
+        bestWays: [
+          {
+            label: "Natural & Everyday",
+            text: "I think classroom learning is better because we can focus easily and ask the teacher questions directly."
+          },
+          {
+            label: "Expressive & Clear",
+            text: "In my opinion, online learning is very convenient because it saves travel time and lets us revise recorded lectures anytime."
+          },
+          {
+            label: "Polite & Professional",
+            text: "I believe a mix of both works best—classroom learning builds teamwork, while online tools offer flexibility for self-study."
+          }
+        ]
+      },
+      {
+        id: 15,
+        code: "M15",
+        title: "Expressing Opinions – 2",
+        evalMode: "opinion",
+        prompt: "Topic: **Smartphones and students**. Do you think smartphones help students or distract them more, {{name}}? Share your view.",
+        hint: "Give a balanced or clear opinion using 'I feel that' and explain one benefit or one drawback.",
+        vocabChips: ["I feel that", "helpful for study", "can be distracting", "if used wisely", "in my view"],
+        keywords: ["opinion", "think", "feel", "believe", "smartphone", "phone", "mobile", "students", "help", "distract", "study", "wisely", "because"],
+        bestWays: [
+          {
+            label: "Natural & Everyday",
+            text: "I feel smartphones are helpful for studying, but they can distract students if we spend too much time on social media."
+          },
+          {
+            label: "Expressive & Clear",
+            text: "In my opinion, smartphones are a great learning tool when used wisely for notes, videos, and quick research."
+          },
+          {
+            label: "Polite & Professional",
+            text: "I believe smartphones offer strong educational benefits, provided students maintain healthy limits and avoid unnecessary distractions."
+          }
+        ]
+      },
+      {
+        id: 16,
+        code: "M16",
+        title: "Expressing Opinions - 3",
+        evalMode: "opinion",
+        prompt: "Topic: **Working in a team vs Working alone**. Which style do you prefer, {{name}}, and why?",
+        hint: "State your preference clearly and mention one advantage like sharing ideas or staying focused.",
+        vocabChips: ["I prefer", "working in a team", "working alone", "share ideas", "faster and better"],
+        keywords: ["opinion", "prefer", "think", "believe", "team", "alone", "ideas", "help", "focus", "learn", "together", "because"],
+        bestWays: [
+          {
+            label: "Natural & Everyday",
+            text: "I prefer working in a team because we can share ideas and help each other finish the work faster."
+          },
+          {
+            label: "Expressive & Clear",
+            text: "In my view, working alone helps me concentrate better, though teamwork is great for creative projects."
+          },
+          {
+            label: "Polite & Professional",
+            text: "I value teamwork because collaborating with others brings diverse perspectives and leads to stronger overall results."
+          }
+        ]
+      },
+      {
+        id: 17,
+        code: "M17",
+        title: "Expressing Opinions - 4",
+        evalMode: "opinion",
+        prompt: "Topic: **Books vs Videos for learning**. How do you prefer to learn something new, {{name}}, and why?",
+        hint: "Say whether you prefer books, videos, or both, and explain how it helps you remember better.",
+        vocabChips: ["I learn best from", "reading books", "watching videos", "easy to remember", "detailed knowledge"],
+        keywords: ["opinion", "think", "prefer", "believe", "books", "videos", "learn", "learning", "remember", "understand", "visual", "because"],
+        bestWays: [
+          {
+            label: "Natural & Everyday",
+            text: "I prefer watching videos to learn new topics because visuals make things much easier to understand."
+          },
+          {
+            label: "Expressive & Clear",
+            text: "I think books are better for deep learning because they explain details clearly and improve our vocabulary."
+          },
+          {
+            label: "Polite & Professional",
+            text: "In my opinion, combining videos for quick understanding with books for thorough revision is the most effective way to learn."
+          }
+        ]
+      },
+      {
+        id: 18,
+        code: "M18",
+        title: "Making a CV",
+        evalMode: "professional",
+        prompt: "Let's practice career readiness, {{name}}! If you were explaining what to put on your CV (resume), what key details would you highlight first?",
+        hint: "Mention education, key skills, projects or internships, and your contact details in a clear, structured way.",
+        vocabChips: ["On my CV", "education", "key skills", "projects / internship", "contact details"],
+        keywords: ["cv", "resume", "education", "skills", "project", "internship", "experience", "contact", "achievements", "objective", "clear", "degree"],
+        bestWays: [
+          {
+            label: "Natural & Everyday",
+            text: "On my CV, I would clearly list my education, skills, college projects, and my phone number and email."
+          },
+          {
+            label: "Expressive & Clear",
+            text: "I would start with a short career summary, then highlight my education, technical skills, internships, and key achievements."
+          },
+          {
+            label: "Polite & Professional",
+            text: "A strong CV should be concise and well-structured, showcasing contact details, academic qualifications, relevant skills, and practical project experience."
+          }
+        ]
+      },
+      {
+        id: 19,
+        code: "M19",
+        title: "Interview – 1",
+        evalMode: "professional",
+        prompt: "Welcome to your mock interview, {{name}}! First question: **\"Tell me about yourself.\"** Give a confident 2–3 sentence introduction.",
+        hint: "Follow Present–Past–Future: your name and current study, one skill/project you're proud of, and your career goal.",
+        vocabChips: ["Hello, I am", "currently pursuing", "skilled in", "passionate about", "looking forward to"],
+        keywords: ["name", "student", "degree", "studying", "pursuing", "skills", "project", "internship", "goal", "learn", "opportunity", "thank"],
+        bestWays: [
+          {
+            label: "Natural & Everyday",
+            text: "Hi, I am a final-year student who enjoys learning new skills. I recently completed a college project and I am excited to start my career."
+          },
+          {
+            label: "Expressive & Clear",
+            text: "Good morning! I am currently pursuing my degree with a strong interest in teamwork and problem-solving. I am eager to grow in a dynamic role."
+          },
+          {
+            label: "Polite & Professional",
+            text: "Thank you for this opportunity. I am a dedicated graduate with practical project experience, strong communication skills, and a goal to contribute meaningfully to your team."
+          }
+        ]
+      },
+      {
+        id: 20,
+        code: "M20",
+        title: "Interview - 2",
+        evalMode: "professional",
+        prompt: "Final module, {{name}}! Second interview question: **\"What are your strengths, and why should we hire you?\"**",
+        hint: "Name 1–2 genuine strengths (like quick learning, reliability, or teamwork) and connect them to how you will help the company.",
+        vocabChips: ["My key strength is", "quick learner", "reliable team player", "contribute to your team", "thank you"],
+        keywords: ["strength", "strengths", "hire", "hardworking", "learner", "team", "reliable", "dedicated", "contribute", "skills", "company", "thank"],
+        bestWays: [
+          {
+            label: "Natural & Everyday",
+            text: "My biggest strength is that I am a quick learner and a hardworking team player. I will always give my best to the job."
+          },
+          {
+            label: "Expressive & Clear",
+            text: "I am organized, calm under pressure, and eager to learn. You should hire me because I adapt quickly and love solving problems."
+          },
+          {
+            label: "Polite & Professional",
+            text: "My key strengths are adaptability and strong collaboration. Combined with my willingness to learn, I am confident I can add immediate value to your team. Thank you."
+          }
+        ]
+      }
+    ];
+
+    /*************************************************************************
+     * 2. INTERNAL SANITY CHECK (ENSURE NO MODULE CAN EVER RENDER "undefined")
+     *************************************************************************/
+    const REQUIRED_BEST_WAY_LABELS = [
+      "Natural & Everyday",
+      "Expressive & Clear",
+      "Polite & Professional"
+    ];
+
+    (function runModuleSanityCheck() {
+      MODULES.forEach((mod) => {
+        if (!Array.isArray(mod.bestWays) || mod.bestWays.length < 3) {
+          mod.bestWays = REQUIRED_BEST_WAY_LABELS.map((label) => ({
+            label,
+            text: "I appreciate the opportunity to practice this scenario clearly and respectfully."
+          }));
+        }
+        mod.bestWays = mod.bestWays.map((item, idx) => ({
+          label: (item && typeof item.label === "string" && item.label.trim())
+            ? item.label.trim()
+            : REQUIRED_BEST_WAY_LABELS[idx] || "Suggested Answer",
+          text: (item && typeof item.text === "string" && item.text.trim() && item.text !== "undefined" && item.text !== "null")
+            ? item.text.trim()
+            : "I am practicing speaking clearly and confidently in this situation."
+        }));
+        if (!mod.modelAnswer || typeof mod.modelAnswer !== "string" || !mod.modelAnswer.trim() || mod.modelAnswer === "undefined") {
+          mod.modelAnswer = mod.bestWays[1].text;
+        }
+      });
+    })();
+
+    /*************************************************************************
+     * 3. APPLICATION STATE & DOM REFERENCES
+     *************************************************************************/
+    const state = {
+      studentName: "",
+      phase: "ASK_NAME", // "ASK_NAME" | "MODULE"
+      currentModuleIdx: 0,
+      scores: {}, // { [moduleId]: { total, c1, c2, c3, c4 } }
+      speechRate: 0.94,
+      speechPitch: 1.08,
+      selectedVoicePref: "__auto_en-IN_female",
+      isListening: false,
+      recognition: null,
+      ttsCancelledByUser: false
+    };
+
+    const startOverlay = document.getElementById("start-overlay");
+    const voiceSelect = document.getElementById("voice-select");
+    const toneSelect = document.getElementById("tone-select");
+    const speedSelect = document.getElementById("speed-select");
+    const startSessionBtn = document.getElementById("start-session-btn");
+    const testSpeakerBtn = document.getElementById("test-speaker-btn");
+    const activeVoicePill = document.getElementById("active-voice-pill");
+    const startTtsWarning = document.getElementById("start-tts-warning");
+
+    const headerStudentName = document.getElementById("header-student-name");
+    const openModulesBtn = document.getElementById("open-modules-btn");
+    const headerProgress = document.getElementById("header-progress");
+    const openVoiceBtn = document.getElementById("open-voice-btn");
+    const headerExitBtn = document.getElementById("header-exit-btn");
+
+    const moduleBanner = document.getElementById("module-banner");
+    const bannerModNum = document.getElementById("banner-mod-num");
+    const bannerModTitle = document.getElementById("banner-mod-title");
+    const bannerPickBtn = document.getElementById("banner-pick-btn");
+
+    const ttsTroubleshootBanner = document.getElementById("tts-troubleshoot-banner");
+    const dismissTtsBanner = document.getElementById("dismiss-tts-banner");
+
+    const chatFeed = document.getElementById("chat-feed");
+    const hintDrawer = document.getElementById("hint-drawer");
+    const hintText = document.getElementById("hint-text");
+    const vocabChips = document.getElementById("vocab-chips");
+    const closeHintBtn = document.getElementById("close-hint-btn");
+
+    const voiceNotice = document.getElementById("voice-notice");
+    const voiceNoticeText = document.getElementById("voice-notice-text");
+    const closeVoiceNotice = document.getElementById("close-voice-notice");
+
+    const micBtn = document.getElementById("mic-btn");
+    const userInput = document.getElementById("user-input");
+    const hintToggleBtn = document.getElementById("hint-toggle-btn");
+    const sendBtn = document.getElementById("send-btn");
+
+    const voiceModal = document.getElementById("voice-modal");
+    const closeVoiceModal = document.getElementById("close-voice-modal");
+    const modalVoiceSelect = document.getElementById("modal-voice-select");
+    const modalToneSelect = document.getElementById("modal-tone-select");
+    const modalSpeedSelect = document.getElementById("modal-speed-select");
+    const modalVoicePill = document.getElementById("modal-voice-pill");
+    const modalTestBtn = document.getElementById("modal-test-btn");
+    const modalDoneBtn = document.getElementById("modal-done-btn");
+
+    const modulesModal = document.getElementById("modules-modal");
+    const closeModulesModal = document.getElementById("close-modules-modal");
+    const modulesList = document.getElementById("modules-list");
+
+    const exitOverlay = document.getElementById("exit-overlay");
+    const exitTitle = document.getElementById("exit-title");
+    const exitSubtitle = document.getElementById("exit-subtitle");
+    const statCompleted = document.getElementById("stat-completed");
+    const statAverage = document.getElementById("stat-average");
+    const badgesSection = document.getElementById("badges-section");
+    const badgesWrap = document.getElementById("badges-wrap");
+    const summaryList = document.getElementById("summary-list");
+    const restartSessionBtn = document.getElementById("restart-session-btn");
+
+    /*************************************************************************
+     * 4. UTILITY HELPERS (DEFENSIVE TEXT SANITIZATION)
+     *************************************************************************/
+    function safeString(val, fallback = "") {
+      if (val === null || val === undefined) return fallback;
+      const s = String(val).trim();
+      if (!s || s.toLowerCase() === "undefined" || s.toLowerCase() === "null") return fallback;
+      return s;
+    }
+
+    function escapeHtml(str) {
+      return safeString(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function personalize(text) {
+      const name = safeString(state.studentName, "friend");
+      return safeString(text).replace(/\{\{name\}\}/g, name);
+    }
+
+    function scrollToBottom() {
+      requestAnimationFrame(() => {
+        chatFeed.scrollTop = chatFeed.scrollHeight;
+      });
+    }
+
+    function autoResizeInput() {
+      userInput.style.height = "auto";
+      userInput.style.height = Math.min(112, Math.max(44, userInput.scrollHeight)) + "px";
+    }
+
+    function showNotice(msg) {
+      voiceNoticeText.textContent = msg;
+      voiceNotice.classList.remove("hidden");
+    }
+
+    function hideNotice() {
+      voiceNotice.classList.add("hidden");
+    }
+
+    function extractStudentName(raw) {
+      const cleaned = safeString(raw)
+        .replace(/[.!?,]+/g, " ")
+        .replace(/\s+/g, " ")
+        .trim();
+      if (!cleaned) return "Friend";
+
+      const patterns = [
+        /(?:my name is|i am|i'm|this is|call me|name is|myself)\s+([a-zA-Z]+)/i,
+        /^([a-zA-Z]{2,20})$/
+      ];
+      for (const p of patterns) {
+        const m = cleaned.match(p);
+        if (m && m[1]) {
+          const w = m[1].toLowerCase();
+          return w.charAt(0).toUpperCase() + w.slice(1);
+        }
+      }
+      const firstWord = cleaned.split(" ")[0].replace(/[^a-zA-Z]/g, "");
+      if (firstWord) {
+        return firstWord.charAt(0).toUpperCase() + firstWord.slice(1).toLowerCase();
+      }
+      return "Friend";
+    }
+
+    /*************************************************************************
+     * 5. MOBILE-SAFE INDIAN FEMALE TTS (en-IN) & CHIME
+     *************************************************************************/
+    window._activeUtterance = [];
+    let ttsWatchdogTimer = null;
+
+    function normLang(lang) {
+      return safeString(lang).replace(/_/g, "-").toLowerCase();
+    }
+
+    function getBestIndianFemaleVoice(voices) {
+      if (!voices || voices.length === 0) return null;
+      const enIn = voices.filter((v) => normLang(v.lang).startsWith("en-in"));
+      if (enIn.length === 0) return null;
+
+      const maleRe = /prabhat|ravi|rishi|madhur|arjun|vikram|male|man|boy/i;
+      const femaleRe = /neerja|heera|veena|lekha|kavya|priya|aditi|swara|tanya|ananya|isha|female|woman|girl/i;
+
+      const scoreVoice = (v) => {
+        let s = 0;
+        if (v.localService) s += 2;
+        if (/natural|neural|google/i.test(v.name)) s += 3;
+        return s;
+      };
+
+      const females = enIn.filter((v) => femaleRe.test(v.name) && !maleRe.test(v.name)).sort((a, b) => scoreVoice(b) - scoreVoice(a));
+      if (females.length > 0) return females[0];
+
+      const nonMales = enIn.filter((v) => !maleRe.test(v.name)).sort((a, b) => scoreVoice(b) - scoreVoice(a));
+      if (nonMales.length > 0) return nonMales[0];
+
+      return enIn[0];
+    }
+
+    function getActiveVoiceInfo() {
+      const voices = ("speechSynthesis" in window) ? window.speechSynthesis.getVoices() : [];
+      const pref = state.selectedVoicePref || "__auto_en-IN_female";
+
+      if (pref === "__auto_en-IN_female") {
+        const picked = getBestIndianFemaleVoice(voices);
+        if (picked) {
+          return {
+            foundIndian: true,
+            label: `${picked.name} (${picked.lang.replace(/_/g, "-")})`
+          };
+        }
+        return {
+          foundIndian: false,
+          label: "OS Default (en-IN requested)"
+        };
+      }
+
+      const manual = voices.find((v) => v.name === pref);
+      if (manual) {
+        return {
+          foundIndian: normLang(manual.lang).startsWith("en-in"),
+          label: `${manual.name} (${manual.lang.replace(/_/g, "-")})`
+        };
+      }
+
+      return { foundIndian: false, label: "OS Default (en-IN requested)" };
+    }
+
+    function updateVoicePills() {
+      const info = getActiveVoiceInfo();
+      const cls = info.foundIndian ? "status-pill ok" : "status-pill warn";
+      const txt = info.foundIndian
+        ? `🇮🇳 Active voice: ${info.label}`
+        : `🎙️ ${info.label} (no en-IN voice installed yet)`;
+
+      if (activeVoicePill) {
+        activeVoicePill.className = cls;
+        activeVoicePill.textContent = txt;
+      }
+      if (modalVoicePill) {
+        modalVoicePill.className = cls;
+        modalVoicePill.textContent = txt;
+      }
+    }
+
+    function populateVoiceDropdowns() {
+      if (!("speechSynthesis" in window)) return;
+      const voices = window.speechSynthesis.getVoices() || [];
+
+      const enIn = voices.filter((v) => normLang(v.lang).startsWith("en-in"));
+      const otherEn = voices.filter((v) => {
+        const l = normLang(v.lang);
+        return l.startsWith("en") && !l.startsWith("en-in") && !l.startsWith("en-gb");
+      });
+      const ukEn = voices.filter((v) => normLang(v.lang).startsWith("en-gb"));
+
+      let html = `<option value="__auto_en-IN_female">🇮🇳 Indian Girl / Female (en-IN) — Recommended</option>`;
+      if (enIn.length > 0) {
+        html += `<optgroup label="🇮🇳 Indian English (en-IN)">`;
+        enIn.forEach((v) => {
+          html += `<option value="${escapeHtml(v.name)}">${escapeHtml(v.name)} (${escapeHtml(v.lang.replace(/_/g, "-"))})</option>`;
+        });
+        html += `</optgroup>`;
+      }
+      if (otherEn.length > 0) {
+        html += `<optgroup label="Other English Voices">`;
+        otherEn.forEach((v) => {
+          html += `<option value="${escapeHtml(v.name)}">${escapeHtml(v.name)} (${escapeHtml(v.lang.replace(/_/g, "-"))})</option>`;
+        });
+        html += `</optgroup>`;
+      }
+      if (ukEn.length > 0) {
+        html += `<optgroup label="UK English (en-GB)">`;
+        ukEn.forEach((v) => {
+          html += `<option value="${escapeHtml(v.name)}">${escapeHtml(v.name)} (${escapeHtml(v.lang.replace(/_/g, "-"))})</option>`;
+        });
+        html += `</optgroup>`;
+      }
+
+      const pref = state.selectedVoicePref || "__auto_en-IN_female";
+      [voiceSelect, modalVoiceSelect].forEach((sel) => {
+        if (!sel) return;
+        sel.innerHTML = html;
+        sel.value = pref;
+        if (!sel.value) sel.value = "__auto_en-IN_female";
+      });
+
+      updateVoicePills();
+    }
+
+    function applyVoiceToUtterance(utter, stage = 0) {
+      // stage 0: preferred/auto en-IN, stage 1: OS default en-IN, stage 2: last-resort en-US (NEVER en-GB)
+      if (stage === 1) {
+        utter.voice = null;
+        utter.lang = "en-IN";
+        return;
+      }
+      if (stage === 2) {
+        utter.voice = null;
+        utter.lang = "en-US";
+        return;
+      }
+
+      const voices = ("speechSynthesis" in window) ? window.speechSynthesis.getVoices() : [];
+      const pref = state.selectedVoicePref || "__auto_en-IN_female";
+
+      if (pref === "__auto_en-IN_female") {
+        const picked = getBestIndianFemaleVoice(voices);
+        if (picked) {
+          utter.voice = picked;
+          utter.lang = (picked.lang || "en-IN").replace(/_/g, "-");
+        } else {
+          utter.voice = null;
+          utter.lang = "en-IN";
+        }
+        return;
+      }
+
+      const manual = voices.find((v) => v.name === pref);
+      if (manual) {
+        utter.voice = manual;
+        utter.lang = (manual.lang || "en-IN").replace(/_/g, "-");
+      } else {
+        utter.voice = null;
+        utter.lang = "en-IN";
+      }
+    }
+
+    function chunkSpeechText(text) {
+      const clean = safeString(text);
+      if (!clean) return [];
+      if (clean.length <= 220) return [clean];
+      const parts = clean.match(/[^.!?]+[.!?]*/g) || [clean];
+      const chunks = [];
+      let cur = "";
+      parts.forEach((p) => {
+        const t = p.trim();
+        if (!t) return;
+        if ((cur + " " + t).trim().length <= 220) {
+          cur = (cur + " " + t).trim();
+        } else {
+          if (cur) chunks.push(cur);
+          cur = t;
+        }
+      });
+      if (cur) chunks.push(cur);
+      return chunks;
+    }
+
+    function playChime() {
+      try {
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        if (!Ctx) return;
+        const ctx = new Ctx();
+        const now = ctx.currentTime;
+        [523.25, 659.25].forEach((freq, i) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(freq, now + i * 0.12);
+          gain.gain.setValueAtTime(0.001, now + i * 0.12);
+          gain.gain.exponentialRampToValueAtTime(0.15, now + i * 0.12 + 0.03);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.12 + 0.22);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now + i * 0.12);
+          osc.stop(now + i * 0.12 + 0.24);
+        });
+      } catch (e) {}
+    }
+
+    function stopSpeech() {
+      state.ttsCancelledByUser = true;
+      clearTimeout(ttsWatchdogTimer);
+      if ("speechSynthesis" in window) {
+        try { window.speechSynthesis.cancel(); } catch (_) {}
+      }
+    }
+
+    function speakText(rawText, hooks = {}) {
+      const clean = safeString(rawText);
+      if (!clean) {
+        if (hooks.onEnd) hooks.onEnd();
+        return;
+      }
+
+      if (!("speechSynthesis" in window)) {
+        if (!startOverlay.classList.contains("hidden")) {
+          startTtsWarning.classList.remove("hidden");
+        } else {
+          ttsTroubleshootBanner.classList.remove("hidden");
+        }
+        if (hooks.onSilent) hooks.onSilent();
+        if (hooks.onEnd) hooks.onEnd();
+        return;
+      }
+
+      state.ttsCancelledByUser = false;
+      const synth = window.speechSynthesis;
+      const chunks = chunkSpeechText(clean);
+      let idx = 0;
+      let stage = 0;
+      let doneCalled = false;
+
+      const finish = () => {
+        if (doneCalled) return;
+        doneCalled = true;
+        clearTimeout(ttsWatchdogTimer);
+        if (hooks.onEnd) hooks.onEnd();
+      };
+
+      const speakNext = (curStage) => {
+        if (state.ttsCancelledByUser || idx >= chunks.length) {
+          finish();
+          return;
+        }
+        try {
+          clearTimeout(ttsWatchdogTimer);
+          const utter = new SpeechSynthesisUtterance(chunks[idx]);
+          utter.rate = state.speechRate || 0.94;
+          utter.pitch = state.speechPitch || 1.08;
+          applyVoiceToUtterance(utter, curStage);
+
+          let started = false;
+
+          utter.onstart = () => {
+            started = true;
+            clearTimeout(ttsWatchdogTimer);
+            if (hooks.onStart) hooks.onStart();
+          };
+
+          utter.onend = () => {
+            clearTimeout(ttsWatchdogTimer);
+            idx += 1;
+            if (idx < chunks.length && !state.ttsCancelledByUser) {
+              speakNext(curStage);
+            } else {
+              finish();
+            }
+          };
+
+          utter.onerror = (e) => {
+            clearTimeout(ttsWatchdogTimer);
+            if (e && (e.error === "interrupted" || e.error === "canceled")) {
+              finish();
+              return;
+            }
+            if (stage < 2 && !started) {
+              stage += 1;
+              try { synth.cancel(); } catch (_) {}
+              setTimeout(() => speakNext(stage), 80);
+            } else {
+              if (hooks.onSilent) hooks.onSilent();
+              finish();
+            }
+          };
+
+          ttsWatchdogTimer = setTimeout(() => {
+            if (!started && !synth.speaking) {
+              if (stage < 1) {
+                stage = 1;
+                try { synth.cancel(); } catch (_) {}
+                setTimeout(() => speakNext(1), 80);
+              } else {
+                if (hooks.onSilent) hooks.onSilent();
+              }
+            }
+          }, 1500);
+
+          window._activeUtterance = [utter];
+          synth.speak(utter);
+          try { synth.resume(); } catch (_) {}
+        } catch (e) {
+          if (hooks.onSilent) hooks.onSilent();
+          finish();
+        }
+      };
+
+      if (synth.speaking || synth.pending) {
+        try { synth.cancel(); } catch (_) {}
+        setTimeout(() => speakNext(0), 70);
+      } else {
+        speakNext(0);
+      }
+    }
+
+    function speakSequence(items, onDone = null) {
+      let i = 0;
+      state.ttsCancelledByUser = false;
+      const runNext = () => {
+        if (state.ttsCancelledByUser || i >= items.length) {
+          if (onDone) onDone();
+          return;
+        }
+        const phrase = safeString(items[i]);
+        i += 1;
+        if (!phrase) {
+          runNext();
+          return;
+        }
+        speakText(phrase, {
+          onEnd: () => {
+            if (!state.ttsCancelledByUser && i < items.length) {
+              setTimeout(runNext, 420);
+            } else if (onDone) {
+              onDone();
+            }
+          }
+        });
+      };
+      runNext();
+    }
+
+    /*************************************************************************
+     * 6. SPEECH-TO-TEXT (en-IN)
+     *************************************************************************/
+    function initSpeechRecognition() {
+      const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SR) {
+        micBtn.addEventListener("click", () => {
+          showNotice("Voice input is not supported in this browser. Please type your answer below.");
+        });
+        return;
+      }
+
+      const rec = new SR();
+      rec.lang = "en-IN";
+      rec.interimResults = true;
+      rec.continuous = false;
+      state.recognition = rec;
+
+      let finalTranscript = "";
+
+      rec.onstart = () => {
+        stopSpeech();
+        state.isListening = true;
+        finalTranscript = "";
+        micBtn.classList.add("listening");
+        micBtn.textContent = "⏹";
+        hideNotice();
+      };
+
+      rec.onresult = (event) => {
+        let interim = "";
+        for (let i = event.resultIndex; i < event.results.length; i++) {
+          const piece = event.results[i][0].transcript;
+          if (event.results[i].isFinal) {
+            finalTranscript += piece + " ";
+          } else {
+            interim += piece;
+          }
+        }
+        userInput.value = (finalTranscript + interim).trim();
+        autoResizeInput();
+      };
+
+      rec.onerror = (event) => {
+        const err = event && event.error ? event.error : "unknown";
+        if (err === "not-allowed" || err === "service-not-allowed") {
+          showNotice("Microphone blocked. Please allow mic permission in browser settings, or type your answer.");
+        } else if (err === "no-speech") {
+          showNotice("No speech detected. Tap the mic and speak clearly, or type your answer.");
+        }
+      };
+
+      rec.onend = () => {
+        state.isListening = false;
+        micBtn.classList.remove("listening");
+        micBtn.textContent = "🎤";
+      };
+
+      micBtn.addEventListener("click", () => {
+        if (state.isListening) {
+          try { rec.stop(); } catch (_) {}
+        } else {
+          try { rec.start(); } catch (e) {
+            showNotice("Could not start microphone. Please type your answer below.");
+          }
+        }
+      });
+    }
+
+    /*************************************************************************
+     * 7. SMART OFFLINE POLISH CHECK & CONTEXT-AWARE EVALUATION ENGINE
+     *************************************************************************/
+    const TYPO_MAP = [
+      { re: /\bcomplte\b/gi, fix: "complete", label: "complte → complete" },
+      { re: /\brecieve\b/gi, fix: "receive", label: "recieve → receive" },
+      { re: /\b(becoz|bcoz|cuz)\b/gi, fix: "because", label: "informal shortcut → because" },
+      { re: /\bwrking\b/gi, fix: "working", label: "wrking → working" },
+      { re: /\btommorow\b/gi, fix: "tomorrow", label: "tommorow → tomorrow" },
+      { re: /\bfrend\b/gi, fix: "friend", label: "frend → friend" },
+      { re: /\bintervew\b/gi, fix: "interview", label: "intervew → interview" },
+      { re: /\bappointmnt\b/gi, fix: "appointment", label: "appointmnt → appointment" }
+    ];
+
+    function runPolishCheck(text) {
+      const issues = [];
+      let corrected = safeString(text);
+      let hasMissingWord = false;
+      let hasTypo = false;
+
+      // Pattern 1: Missing adjective/emotion word after "feeling very/really/so/quite" before connector
+      const missingEmotionMid = /\b(feeling\s+(?:very|really|so|quite))\s+(because|since|as|today|now|that)\b/i;
+      if (missingEmotionMid.test(corrected)) {
+        hasMissingWord = true;
+        issues.push('It looks like a feeling word is missing after "very/really/so" (for example: happy, proud, relieved, excited, or grateful).');
+        corrected = corrected.replace(missingEmotionMid, "$1 happy $2");
+      }
+
+      // Pattern 2: Sentence ends right after "am/feel/feeling very/really/so"
+      const missingEmotionEnd = /\b(am|feel|feeling)\s+(very|really|so)\s*$/i;
+      if (missingEmotionEnd.test(corrected)) {
+        hasMissingWord = true;
+        issues.push('Finish the sentence with an emotion word (like happy, proud, calm, or excited) after "very/really/so".');
+        corrected = corrected.replace(missingEmotionEnd, "$1 $2 happy");
+      }
+
+      // Pattern 3: Common typos & informal shortcuts
+      TYPO_MAP.forEach((entry) => {
+        if (entry.re.test(corrected)) {
+          hasTypo = true;
+          issues.push(`Small spelling polish: "${entry.label}".`);
+          corrected = corrected.replace(entry.re, entry.fix);
+        }
+      });
+
+      // Pattern 4: Standalone lowercase "i"
+      if (/(^|\s)i(\s|[.,!?]|$)/.test(corrected)) {
+        hasTypo = true;
+        issues.push('Remember to capitalize the pronoun "i" → "I".');
+        corrected = corrected.replace(/(^|\s)i(?=\s|[.,!?]|$)/g, "$1I");
+      }
+
+      let polishSuggestion = "";
+      if (issues.length > 0) {
+        const pretty = corrected.charAt(0).toUpperCase() + corrected.slice(1).replace(/([^.!?])$/, "$1.");
+        polishSuggestion = `Did you mean: "${pretty}"`;
+      }
+
+      return {
+        issues,
+        hasMissingWord,
+        hasTypo,
+        polishSuggestion
+      };
+    }
+
+    function evaluateResponse(rawInput, mod) {
+      const text = safeString(rawInput);
+      const lower = text.toLowerCase();
+      const words = text.split(/\s+/).filter(Boolean);
+      const wordCount = words.length;
+      const studentName = safeString(state.studentName, "friend");
+
+      const polish = runPolishCheck(text);
+
+      // Guaranteed non-empty bestWays + modelAnswer fallback
+      const fallbackWays = [
+        { label: "Natural & Everyday", text: "I am practicing speaking clearly and naturally in this situation." },
+        { label: "Expressive & Clear", text: "I am sharing my thoughts clearly with confidence and warmth." },
+        { label: "Polite & Professional", text: "Thank you for the opportunity to practice this response clearly." }
+      ];
+      const safeBestWays = (mod && Array.isArray(mod.bestWays) && mod.bestWays.length >= 3)
+        ? mod.bestWays.map((bw, idx) => ({
+            label: safeString(bw && bw.label, REQUIRED_BEST_WAY_LABELS[idx] || "Suggested Answer"),
+            text: safeString(bw && bw.text, fallbackWays[idx].text)
+          }))
+        : fallbackWays;
+      const safeModelAnswer = safeString(mod && mod.modelAnswer, safeBestWays[1].text);
+
+      // Relevance (keyword overlap + length)
+      const kws = (mod && Array.isArray(mod.keywords)) ? mod.keywords : [];
+      const kwMatches = kws.filter((k) => lower.includes(k.toLowerCase())).length;
+      let relevance = Math.min(10, 5 + kwMatches * 2);
+      if (wordCount >= 6) relevance = Math.max(relevance, 8);
+      if (wordCount <= 2) relevance = Math.min(relevance, 5);
+
+      // Clarity (realistic score matching polish check)
+      let clarity = wordCount >= 8 ? 9 : wordCount >= 5 ? 8 : 6;
+      if (polish.hasMissingWord) clarity = Math.min(clarity, 6);
+      if (polish.hasTypo) clarity = Math.max(5, clarity - 1);
+
+      // Confidence
+      const hedges = /\b(maybe|i think maybe|um|uh|idk|don't know|not sure)\b/i;
+      let confidence = wordCount >= 9 ? 9 : wordCount >= 5 ? 8 : 6;
+      if (hedges.test(text)) confidence = Math.max(5, confidence - 1);
+
+      // Context-aware Criterion 1: Polite vs Warmth/Tone
+      const isPoliteMode = mod && (mod.evalMode === "polite_request" || mod.evalMode === "professional");
+      let c1Label = isPoliteMode ? "Politeness" : "Tone";
+      let c1Score = 7;
+
+      if (isPoliteMode) {
+        const politeHits = (lower.match(/\b(excuse me|please|thank|thanks|could you|would you|may i|kindly|sorry|pardon|good morning|good afternoon|ma'am|sir)\b/g) || []).length;
+        c1Score = Math.min(10, 5 + politeHits * 2);
+        if (politeHits === 0) c1Score = 5;
+      } else {
+        const warmHits = (lower.match(/\b(happy|proud|excited|grateful|relieved|calm|love|enjoy|favourite|favorite|understand|support|because|really|very|wonderful|great|good|feel|feeling)\b/g) || []).length;
+        c1Score = Math.min(10, 6 + warmHits * 1.5);
+        c1Score = Math.round(c1Score);
+      }
+
+      const avg = Number(((c1Score + clarity + confidence + relevance) / 4).toFixed(1));
+      const badge = avg >= 8.5 ? { text: "Excellent!", cls: "excellent" }
+        : avg >= 6.8 ? { text: "Good Job", cls: "good" }
+        : { text: "Keep Practicing", cls: "practice" };
+
+      // Context-aware coaching tip
+      let tip = "";
+      if (polish.hasMissingWord) {
+        tip = `Nice thought, ${studentName}! Just add the missing describing word (like "happy", "proud", or "relieved") so your sentence sounds complete.`;
+      } else if (isPoliteMode && c1Score < 7) {
+        tip = `Good start, ${studentName}! Try adding polite words like "Excuse me", "please", "could you", or "thank you" to sound extra respectful.`;
+      } else if (mod && mod.evalMode === "emotion") {
+        tip = `Great effort expressing yourself, ${studentName}! Naming a clear emotion and explaining why with "because" makes your answer shine.`;
+      } else if (!isPoliteMode && wordCount < 6) {
+        tip = `Nice try, ${studentName}! Add one more sentence explaining "why" using "because" to make your answer even clearer.`;
+      } else {
+        tip = `Well spoken, ${studentName}! Compare your answer with the 3 polished versions below to sound even more natural.`;
+      }
+
+      return {
+        avg,
+        badge,
+        criteria: [
+          { label: c1Label, value: c1Score },
+          { label: "Clarity", value: clarity },
+          { label: "Confidence", value: confidence },
+          { label: "Relevance", value: relevance }
+        ],
+        tip,
+        polish,
+        bestWays: safeBestWays,
+        modelAnswer: safeModelAnswer
+      };
+    }
+
+    /*************************************************************************
+     * 8. CHAT UI RENDERERS
+     *************************************************************************/
+    function addCoachMessage(text, autoSpeak = true) {
+      const clean = safeString(text, "Let's practice this soft skill together!");
+      const row = document.createElement("div");
+      row.className = "msg-row coach";
+
+      const bubble = document.createElement("div");
+      bubble.className = "coach-bubble";
+
+      const top = document.createElement("div");
+      top.className = "coach-bubble-top";
+
+      const lbl = document.createElement("span");
+      lbl.className = "coach-label";
+      lbl.textContent = "Coach Maya";
+
+      const listenBtn = document.createElement("button");
+      listenBtn.type = "button";
+      listenBtn.className = "listen-pill";
+      listenBtn.innerHTML = "🔊 Listen";
+      listenBtn.addEventListener("click", () => {
+        listenBtn.classList.add("speaking");
+        listenBtn.innerHTML = "🔊 Speaking...";
+        speakText(clean, {
+          onEnd: () => {
+            listenBtn.classList.remove("speaking");
+            listenBtn.innerHTML = "🔊 Listen";
+          }
+        });
+      });
+
+      top.appendChild(lbl);
+      top.appendChild(listenBtn);
+
+      const body = document.createElement("div");
+      body.innerHTML = escapeHtml(clean).replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>");
+
+      bubble.appendChild(top);
+      bubble.appendChild(body);
+      row.appendChild(bubble);
+      chatFeed.appendChild(row);
+      scrollToBottom();
+
+      if (autoSpeak) {
+        const speakClean = clean.replace(/\*\*/g, "");
+        speakText(speakClean, {
+          onStart: () => {
+            listenBtn.classList.add("speaking");
+            listenBtn.innerHTML = "🔊 Speaking...";
+          },
+          onEnd: () => {
+            listenBtn.classList.remove("speaking");
+            listenBtn.innerHTML = "🔊 Listen";
+          }
+        });
+      }
+    }
+
+    function addStudentMessage(text) {
+      const row = document.createElement("div");
+      row.className = "msg-row student";
+      const bubble = document.createElement("div");
+      bubble.className = "student-bubble";
+      bubble.textContent = safeString(text);
+      row.appendChild(bubble);
+      chatFeed.appendChild(row);
+      scrollToBottom();
+    }
+
+    function addFeedbackAndNextCard(result, mod) {
+      const card = document.createElement("div");
+      card.className = "feedback-card";
+
+      // Criteria HTML
+      const criteriaHtml = result.criteria.map((c) => `
+        <div class="criteria-box">
+          <div class="criteria-label">${escapeHtml(c.label)}</div>
+          <div class="criteria-val">${c.value}/10</div>
+        </div>
+      `).join("");
+
+      // Polish Check HTML (only shown when missing word or typo detected)
+      let polishHtml = "";
+      if (result.polish && result.polish.issues && result.polish.issues.length > 0) {
+        const itemsHtml = result.polish.issues.map((i) => `<li>${escapeHtml(i)}</li>`).join("");
+        polishHtml = `
+          <div class="polish-card">
+            <div class="polish-title">✨ Polish Check</div>
+            <ul class="polish-issues">${itemsHtml}</ul>
+            ${result.polish.polishSuggestion ? `<div class="polish-suggestion">${escapeHtml(result.polish.polishSuggestion)}</div>` : ""}
+          </div>
+        `;
+      }
+
+      // Defensive bestWays validation
+      const bestWays = (Array.isArray(result.bestWays) && result.bestWays.length >= 3)
+        ? result.bestWays
+        : mod.bestWays;
+
+      const waysContainerHtml = bestWays.map((bw, idx) => {
+        const safeLabel = safeString(bw && bw.label, REQUIRED_BEST_WAY_LABELS[idx] || "Suggested Option");
+        const safeText = safeString(bw && bw.text, "I am practicing speaking clearly and politely in this situation.");
+        return `
+          <div class="best-way-item">
+            <div class="best-way-top">
+              <span class="best-way-label">${escapeHtml(safeLabel)}</span>
+              <button type="button" class="listen-pill way-listen-btn" data-idx="${idx}">🔊 Listen</button>
+            </div>
+            <div class="best-way-text">"${escapeHtml(safeText)}"</div>
+          </div>
+        `;
+      }).join("");
+
+      card.innerHTML = `
+        <div class="fb-header">
+          <div class="fb-score-wrap">
+            <span class="fb-score-num">${result.avg.toFixed(1)}</span>
+            <span class="fb-score-den">/ 10</span>
+          </div>
+          <span class="fb-badge ${result.badge.cls}">${escapeHtml(result.badge.text)}</span>
+        </div>
+        <div class="criteria-grid">${criteriaHtml}</div>
+        <div class="fb-tip">💡 <strong>Tip:</strong> ${escapeHtml(result.tip)}</div>
+        ${polishHtml}
+        <div class="best-ways-box">
+          <div class="best-ways-header">
+            <span class="best-ways-title">🌟 Best Ways to Say It</span>
+            <button type="button" class="hear-all-btn">🎧 Hear All 3</button>
+          </div>
+          ${waysContainerHtml}
+        </div>
+      `;
+
+      // Attach individual Listen listeners
+      const wayButtons = card.querySelectorAll(".way-listen-btn");
+      wayButtons.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const i = Number(btn.getAttribute("data-idx"));
+          const phrase = safeString(bestWays[i] && bestWays[i].text);
+          if (!phrase) return;
+          wayButtons.forEach((b) => { b.classList.remove("speaking"); b.textContent = "🔊 Listen"; });
+          btn.classList.add("speaking");
+          btn.textContent = "🔊 Speaking...";
+          speakText(phrase, {
+            onEnd: () => {
+              btn.classList.remove("speaking");
+              btn.textContent = "🔊 Listen";
+            }
+          });
+        });
+      });
+
+      // Attach Hear All 3 listener
+      const hearAllBtn = card.querySelector(".hear-all-btn");
+      hearAllBtn.addEventListener("click", () => {
+        const sequence = bestWays.map((bw, idx) => {
+          const lbl = safeString(bw && bw.label, `Option ${idx + 1}`);
+          const txt = safeString(bw && bw.text);
+          return txt ? `${lbl}. ${txt}` : "";
+        }).filter(Boolean);
+
+        hearAllBtn.classList.add("speaking");
+        hearAllBtn.textContent = "🎧 Playing...";
+        speakSequence(sequence, () => {
+          hearAllBtn.classList.remove("speaking");
+          hearAllBtn.textContent = "🎧 Hear All 3";
+        });
+      });
+
+      chatFeed.appendChild(card);
+
+      // WHAT NEXT bar
+      const nextCard = document.createElement("div");
+      nextCard.className = "next-card";
+      const displayName = safeString(state.studentName, "FRIEND").toUpperCase();
+      const isLast = state.currentModuleIdx >= MODULES.length - 1;
+
+      nextCard.innerHTML = `
+        <div class="next-title">What Next, ${escapeHtml(displayName)}?</div>
+        <div class="next-actions">
+          <button type="button" class="next-btn primary act-next">${isLast ? "🏁 Finish" : "▶ Next Module"}</button>
+          <button type="button" class="next-btn secondary act-retry">🔄 Try Again</button>
+          <button type="button" class="next-btn neutral act-pick">📚 Pick Module</button>
+          <button type="button" class="next-btn danger act-exit">🚪 Exit Program</button>
+        </div>
+      `;
+
+      nextCard.querySelector(".act-next").addEventListener("click", () => {
+        if (isLast) {
+          showExitSummary();
+        } else {
+          startModule(state.currentModuleIdx + 1);
+        }
+      });
+      nextCard.querySelector(".act-retry").addEventListener("click", () => {
+        retryCurrentModule();
+      });
+      nextCard.querySelector(".act-pick").addEventListener("click", () => {
+        renderModulesList();
+        modulesModal.classList.remove("hidden");
+      });
+      nextCard.querySelector(".act-exit").addEventListener("click", () => {
+        showExitSummary();
+      });
+
+      chatFeed.appendChild(nextCard);
+      scrollToBottom();
+    }
+
+    /*************************************************************************
+     * 9. MODULE FLOW, HINTS, PICKER & EXIT SUMMARY
+     *************************************************************************/
+    function updateHeaderAndBanner() {
+      headerStudentName.textContent = state.studentName || "Welcome";
+      const doneCount = Object.keys(state.scores).length;
+      headerProgress.textContent = `(${doneCount}/${MODULES.length})`;
+
+      if (state.phase === "MODULE") {
+        const mod = MODULES[state.currentModuleIdx];
+        bannerModNum.textContent = mod.code;
+        bannerModTitle.textContent = mod.title;
+        moduleBanner.classList.remove("hidden");
+      } else {
+        moduleBanner.classList.add("hidden");
+      }
+    }
+
+    function updateHintDrawer(mod) {
+      hintText.textContent = safeString(mod.hint);
+      vocabChips.innerHTML = "";
+      (mod.vocabChips || []).forEach((chip) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "vocab-chip";
+        btn.textContent = chip;
+        btn.addEventListener("click", () => {
+          const cur = userInput.value.trim();
+          userInput.value = cur ? `${cur} ${chip}` : chip;
+          autoResizeInput();
+          userInput.focus();
+        });
+        vocabChips.appendChild(btn);
+      });
+    }
+
+    function startModule(index) {
+      stopSpeech();
+      state.phase = "MODULE";
+      state.currentModuleIdx = Math.max(0, Math.min(MODULES.length - 1, index));
+      const mod = MODULES[state.currentModuleIdx];
+
+      hintDrawer.classList.add("hidden");
+      hideNotice();
+      userInput.value = "";
+      userInput.placeholder = "Tap the mic and speak your answer, or type here...";
+      autoResizeInput();
+
+      updateHeaderAndBanner();
+      updateHintDrawer(mod);
+
+      addCoachMessage(personalize(mod.prompt), true);
+    }
+
+    function retryCurrentModule() {
+      stopSpeech();
+      const mod = MODULES[state.currentModuleIdx];
+      hintDrawer.classList.add("hidden");
+      userInput.value = "";
+      userInput.placeholder = "Try one of the improved versions above!";
+      autoResizeInput();
+      addCoachMessage(`Sure, ${safeString(state.studentName, "friend")}! Give ${mod.title} another try. Tap the mic whenever you're ready!`, true);
+      userInput.focus();
+    }
+
+    function renderModulesList() {
+      modulesList.innerHTML = "";
+      MODULES.forEach((mod, idx) => {
+        const sc = state.scores[mod.id];
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = `mod-item${idx === state.currentModuleIdx && state.phase === "MODULE" ? " active" : ""}`;
+        btn.innerHTML = `
+          <div class="mod-item-left">
+            <span class="mod-num">${mod.code}</span>
+            <span class="mod-name">${escapeHtml(mod.title)}</span>
+          </div>
+          <span class="mod-score">${sc ? `✅ ${sc.total.toFixed(1)}` : "→"}</span>
+        `;
+        btn.addEventListener("click", () => {
+          modulesModal.classList.add("hidden");
+          if (!state.studentName) state.studentName = "Student";
+          startModule(idx);
+        });
+        modulesList.appendChild(btn);
+      });
+    }
+
+    function showExitSummary() {
+      stopSpeech();
+      const name = safeString(state.studentName, "friend");
+      const entries = Object.values(state.scores);
+      const count = entries.length;
+      const avg = count > 0
+        ? (entries.reduce((s, e) => s + e.total, 0) / count)
+        : 0;
+
+      exitTitle.textContent = `Well Done, ${name}!`;
+      exitSubtitle.textContent = count > 0
+        ? `You completed ${count} of ${MODULES.length} soft skills modules today.`
+        : "Thanks for visiting Coach Maya. Come back anytime to practice!";
+
+      statCompleted.textContent = `${count}/${MODULES.length}`;
+      statAverage.textContent = `${avg.toFixed(1)}/10`;
+
+      const badges = [];
+      if (count >= 1) badges.push("🚀 First Step");
+      if (count >= 5) badges.push("🔥 Consistent Learner");
+      if (count >= 10) badges.push("🌟 Halfway Champion");
+      if (count === 20) badges.push("🏆 Master Communicator");
+      if (avg >= 8.0 && count >= 1) badges.push("💎 High Scorer");
+
+      if (badges.length > 0) {
+        badgesSection.classList.remove("hidden");
+        badgesWrap.innerHTML = badges.map((b) => `<span class="earned-badge">${b}</span>`).join("");
+      } else {
+        badgesSection.classList.add("hidden");
+      }
+
+      summaryList.innerHTML = "";
+      if (count === 0) {
+        summaryList.innerHTML = `<div class="summary-row"><span>No modules scored yet.</span><span>—</span></div>`;
+      } else {
+        MODULES.forEach((mod) => {
+          const sc = state.scores[mod.id];
+          if (!sc) return;
+          const row = document.createElement("div");
+          row.className = "summary-row";
+          row.innerHTML = `<span><strong>${mod.code}</strong> ${escapeHtml(mod.title)}</span><strong style="color:#0f766e;">${sc.total.toFixed(1)}/10</strong>`;
+          summaryList.appendChild(row);
+        });
+      }
+
+      exitOverlay.classList.remove("hidden");
+
+      const farewell = count > 0
+        ? `Thank you for practicing with me today, ${name}! You completed ${count} module${count === 1 ? "" : "s"} with an average score of ${avg.toFixed(1)} out of 10. Keep practicing and have a wonderful day!`
+        : `Goodbye ${name}! Come back anytime you want to practice your spoken English and soft skills.`;
+      speakText(farewell);
+    }
+
+    /*************************************************************************
+     * 10. SUBMIT HANDLER
+     *************************************************************************/
+    function handleSubmit() {
+      const text = userInput.value.trim();
+      if (!text) return;
+
+      if (state.isListening && state.recognition) {
+        try { state.recognition.stop(); } catch (_) {}
+      }
+      userInput.value = "";
+      autoResizeInput();
+      addStudentMessage(text);
+
+      if (state.phase === "ASK_NAME") {
+        state.studentName = extractStudentName(text);
+        headerStudentName.textContent = state.studentName;
+        const greet = `It is so lovely to meet you, ${state.studentName}! Let's begin Module 1 right away.`;
+        addCoachMessage(greet, false);
+        startModule(0);
+        return;
+      }
+
+      const mod = MODULES[state.currentModuleIdx];
+      const result = evaluateResponse(text, mod);
+
+      state.scores[mod.id] = {
+        total: result.avg,
+        c1: result.criteria[0].value,
+        c2: result.criteria[1].value,
+        c3: result.criteria[2].value,
+        c4: result.criteria[3].value
+      };
+      updateHeaderAndBanner();
+      addFeedbackAndNextCard(result, mod);
+    }
+
+    /*************************************************************************
+     * 11. EVENT LISTENERS & INITIALIZATION
+     *************************************************************************/
+    function syncAudioControls() {
+      if (voiceSelect) voiceSelect.value = state.selectedVoicePref;
+      if (modalVoiceSelect) modalVoiceSelect.value = state.selectedVoicePref;
+      if (toneSelect) toneSelect.value = String(state.speechPitch);
+      if (modalToneSelect) modalToneSelect.value = String(state.speechPitch);
+      if (speedSelect) speedSelect.value = String(state.speechRate);
+      if (modalSpeedSelect) modalSpeedSelect.value = String(state.speechRate);
+      updateVoicePills();
+    }
+
+    startSessionBtn.addEventListener("click", () => {
+      state.selectedVoicePref = voiceSelect.value || "__auto_en-IN_female";
+      state.speechPitch = parseFloat(toneSelect.value) || 1.08;
+      state.speechRate = parseFloat(speedSelect.value) || 0.94;
+      state.studentName = "";
+      state.phase = "ASK_NAME";
+      state.currentModuleIdx = 0;
+      state.scores = {};
+      syncAudioControls();
+
+      startOverlay.classList.add("hidden");
+      exitOverlay.classList.add("hidden");
+      chatFeed.innerHTML = "";
+      updateHeaderAndBanner();
+
+      userInput.value = "";
+      userInput.placeholder = "Tap the mic and say your name, or type it here...";
+      autoResizeInput();
+
+      playChime();
+      addCoachMessage(
+        "Hello! Welcome to Coach Maya's Soft Skills Trainer. I am so happy to practice with you today. Before we start, what is your name? You can tap the microphone and tell me, or type it below.",
+        true
+      );
+    });
+
+    testSpeakerBtn.addEventListener("click", () => {
+      state.selectedVoicePref = voiceSelect.value || "__auto_en-IN_female";
+      state.speechPitch = parseFloat(toneSelect.value) || 1.08;
+      state.speechRate = parseFloat(speedSelect.value) || 0.94;
+      startTtsWarning.classList.add("hidden");
+      playChime();
+      speakText("Hello! I am Coach Maya. Can you hear my voice clearly?", {
+        onStart: () => updateVoicePills(),
+        onSilent: () => {
+          activeVoicePill.className = "status-pill warn";
+          activeVoicePill.textContent = "🔔 Chime worked, but voice is silent. Try switching Voice or open in Chrome/Edge.";
+        }
+      });
+    });
+
+    [voiceSelect, modalVoiceSelect].forEach((sel) => {
+      sel.addEventListener("change", () => {
+        state.selectedVoicePref = sel.value || "__auto_en-IN_female";
+        syncAudioControls();
+      });
+    });
+    [toneSelect, modalToneSelect].forEach((sel) => {
+      sel.addEventListener("change", () => {
+        state.speechPitch = parseFloat(sel.value) || 1.08;
+        syncAudioControls();
+      });
+    });
+    [speedSelect, modalSpeedSelect].forEach((sel) => {
+      sel.addEventListener("change", () => {
+        state.speechRate = parseFloat(sel.value) || 0.94;
+        syncAudioControls();
+      });
+    });
+
+    openVoiceBtn.addEventListener("click", () => {
+      populateVoiceDropdowns();
+      syncAudioControls();
+      voiceModal.classList.remove("hidden");
+    });
+    closeVoiceModal.addEventListener("click", () => voiceModal.classList.add("hidden"));
+    modalDoneBtn.addEventListener("click", () => voiceModal.classList.add("hidden"));
+    modalTestBtn.addEventListener("click", () => {
+      playChime();
+      speakText(`Hello ${safeString(state.studentName, "friend")}! I am Coach Maya. How does my voice sound?`);
+    });
+
+    openModulesBtn.addEventListener("click", () => {
+      renderModulesList();
+      modulesModal.classList.remove("hidden");
+    });
+    bannerPickBtn.addEventListener("click", () => {
+      renderModulesList();
+      modulesModal.classList.remove("hidden");
+    });
+    closeModulesModal.addEventListener("click", () => modulesModal.classList.add("hidden"));
+
+    headerExitBtn.addEventListener("click", showExitSummary);
+    restartSessionBtn.addEventListener("click", () => {
+      stopSpeech();
+      exitOverlay.classList.add("hidden");
+      startOverlay.classList.remove("hidden");
+    });
+
+    hintToggleBtn.addEventListener("click", () => {
+      if (state.phase === "ASK_NAME") {
+        showNotice("Just say or type your first name (for example: 'My name is Rajesh').");
+        return;
+      }
+      hintDrawer.classList.toggle("hidden");
+    });
+    closeHintBtn.addEventListener("click", () => hintDrawer.classList.add("hidden"));
+    dismissTtsBanner.addEventListener("click", () => ttsTroubleshootBanner.classList.add("hidden"));
+    closeVoiceNotice.addEventListener("click", hideNotice);
+
+    sendBtn.addEventListener("click", handleSubmit);
+    userInput.addEventListener("input", autoResizeInput);
+    userInput.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" && !e.shiftKey) {
+        e.preventDefault();
+        handleSubmit();
+      }
+    });
+
+    // Initialize STT & poll voices every 250ms up to 2.5s for mobile Chrome/Android
+    initSpeechRecognition();
+    if ("speechSynthesis" in window) {
+      populateVoiceDropdowns();
+      window.speechSynthesis.onvoiceschanged = populateVoiceDropdowns;
+      let tries = 0;
+      const poll = setInterval(() => {
+        tries += 1;
+        populateVoiceDropdowns();
+        if (tries >= 10) clearInterval(poll);
+      }, 250);
+    } else {
+      startTtsWarning.classList.remove("hidden");
+    }
+  </script>
+</body>
+</html>
