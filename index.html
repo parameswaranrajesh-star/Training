@@ -332,6 +332,178 @@
       border-color: var(--teal-800);
     }
 
+    /* ================= QUESTION ANSWER & HELP BUBBLES ================= */
+    .msg-bubble.qa-bubble {
+      background: linear-gradient(135deg, #f0f9ff 0%, #ffffff 100%);
+      border: 1.5px solid #7dd3fc;
+      border-top-left-radius: 6px;
+    }
+
+    .qa-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 10.5px;
+      font-weight: 800;
+      color: #0369a1;
+      background: #e0f2fe;
+      border: 1px solid #7dd3fc;
+      padding: 2px 8px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+    }
+
+    .qa-footer {
+      margin-top: 9px;
+      padding-top: 8px;
+      border-top: 1px dashed #bae6fd;
+      font-size: 12px;
+      color: var(--slate-600);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .qa-chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .qa-action-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 6px 11px;
+      min-height: 36px;
+      border-radius: 999px;
+      background: #e0f2fe;
+      border: 1px solid #7dd3fc;
+      color: #0369a1;
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .msg-bubble.help-bubble {
+      background: linear-gradient(135deg, var(--amber-50) 0%, #ffffff 100%);
+      border: 1.5px solid var(--amber-400);
+      border-top-left-radius: 6px;
+    }
+
+    .help-card {
+      background: #fff;
+      border: 1.5px solid var(--amber-400);
+      border-radius: 20px;
+      padding: 14px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+      width: 100%;
+      animation: fadeSlideUp 0.28s ease;
+    }
+
+    .help-card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .help-card-title {
+      font-size: 14px;
+      font-weight: 900;
+      color: var(--amber-800);
+    }
+
+    .help-no-penalty {
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--teal-800);
+      background: var(--teal-50);
+      border: 1px solid #99f6e4;
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+
+    .recommended-box {
+      background: var(--teal-50);
+      border: 1.5px solid #5eead4;
+      border-radius: 14px;
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .recommended-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .recommended-label {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--teal-800);
+    }
+
+    .recommended-text {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--teal-950);
+      line-height: 1.45;
+    }
+
+    /* ================= HELPER BAR ABOVE COMPOSER ================= */
+    .helper-bar {
+      background: #f8fafc;
+      border-top: 1px solid var(--slate-200);
+      padding: 6px 10px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+      overflow-x: auto;
+    }
+
+    .helper-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      min-height: 36px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 800;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .helper-pill-hint {
+      background: var(--amber-50);
+      border: 1.5px solid var(--amber-300);
+      color: var(--amber-800);
+    }
+
+    .helper-pill-idk {
+      background: #f0f9ff;
+      border: 1.5px solid #7dd3fc;
+      color: #0369a1;
+    }
+
+    .helper-bar-tip {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--slate-500);
+      white-space: nowrap;
+      margin-left: auto;
+    }
+
     .voice-status-line {
       margin-top: 7px;
       font-size: 11.5px;
@@ -1276,6 +1448,13 @@
     <!-- ==================== VOICE ERROR NOTICE ==================== -->
     <div id="voice-notice" class="voice-notice hidden"></div>
 
+    <!-- ==================== QUICK HELPER BAR ==================== -->
+    <div id="helper-bar" class="helper-bar">
+      <button id="bar-hint-btn" class="helper-pill helper-pill-hint" type="button">💡 Hint</button>
+      <button id="bar-idk-btn" class="helper-pill helper-pill-idk" type="button">🤷 I don't know</button>
+      <span class="helper-bar-tip">Tip: Ask me any question or say "I don't know"</span>
+    </div>
+
     <!-- ==================== COMPOSER ==================== -->
     <footer class="composer">
       <button id="hint-toggle-btn" class="hint-btn" type="button" title="Show Hint" aria-label="Show Hint">💡</button>
@@ -1491,8 +1670,13 @@
         category: "emotion",
         prompt: (name) => `${name}, how are you feeling today? Share your emotion and tell me one reason why you feel that way.`,
         hint: "Start with 'I am feeling...' followed by an emotion word and 'because...'.",
+        quickTip: "Use the formula: I am feeling + [emotion word] + because + [reason].",
         vocabChips: ["happy", "proud", "excited", "relieved", "tired", "calm", "grateful", "because"],
         keywords: ["feel", "feeling", "happy", "sad", "tired", "proud", "excited", "stressed", "angry", "good", "great", "because", "work", "completed", "finished"],
+        faqs: [
+          { patterns: ["mixed feeling", "two emotion", "both happy and"], answer: "You can easily share mixed feelings by saying: 'I am feeling a little tired, but also proud because I finished my work.' It sounds very natural!" },
+          { patterns: ["emotion word", "feeling word", "other word for happy", "other word for sad"], answer: "Instead of just 'happy', try 'proud', 'relieved', 'grateful', or 'excited'. Instead of 'sad', try 'disappointed', 'stressed', or 'overwhelmed'." }
+        ],
         bestWays: [
           { label: "Natural & Everyday", text: "I am feeling very happy today because I finished my work on time." },
           { label: "Expressive & Clear", text: "I'm feeling really proud and relieved today—it feels wonderful to make steady progress." },
@@ -1506,8 +1690,13 @@
         category: "polite_request",
         prompt: (name) => `${name}, imagine you are at a bus stop and forgot your phone. Politely ask someone what time it is.`,
         hint: "Use 'Excuse me', 'could you please', and end with 'thank you'.",
+        quickTip: "Always open with 'Excuse me' to get attention politely, then use 'could you please'.",
         vocabChips: ["Excuse me", "please", "could you", "what time", "thank you"],
         keywords: ["time", "excuse", "please", "could", "would", "thank", "tell", "know"],
+        faqs: [
+          { patterns: ["can i say what is the time", "what is the time correct"], answer: "'What is the time?' is grammatically correct, but to sound polite with strangers, add 'Excuse me, could you please tell me the time? Thank you.'" },
+          { patterns: ["stranger", "approach", "start"], answer: "Make brief eye contact, smile slightly, and start with 'Excuse me' before asking your question." }
+        ],
         bestWays: [
           { label: "Natural & Everyday", text: "Excuse me, could you please tell me the time? Thank you." },
           { label: "Expressive & Clear", text: "Hi, sorry to bother you—do you happen to have the time? Thanks a lot!" },
@@ -1521,8 +1710,13 @@
         category: "polite_request",
         prompt: (name) => `${name}, you are at a restaurant with friends. Politely order a meal and a drink from the waiter.`,
         hint: "Say 'Could I please have...' or 'I would like to order...'.",
+        quickTip: "Use 'I would like...' or 'Could I please have...' instead of saying 'Give me...'.",
         vocabChips: ["please", "would like", "could I have", "veg thali", "water", "thank you"],
         keywords: ["order", "please", "would", "could", "like", "have", "meal", "food", "water", "tea", "coffee", "thank"],
+        faqs: [
+          { patterns: ["give me", "i want"], answer: "Saying 'Give me' can sound a bit blunt. Replace it with 'Could I please have...' or 'I would like to order...' to sound polite and confident." },
+          { patterns: ["spice", "spicy", "less oil", "custom"], answer: "You can politely customize your order by saying: 'Could you please make it less spicy? Thank you.'" }
+        ],
         bestWays: [
           { label: "Natural & Everyday", text: "Hello, could I please have a veg thali and one glass of water? Thank you." },
           { label: "Expressive & Clear", text: "Hi! I'd love to order a masala dosa and a hot tea, please. Thank you so much." },
@@ -1536,8 +1730,13 @@
         category: "personal",
         prompt: (name) => `${name}, tell me about one of your favourite things—a hobby, food, movie, or sport—and why you enjoy it.`,
         hint: "Name your favourite thing and give one reason using 'because'.",
+        quickTip: "Name the thing first, then add one feeling or benefit after 'because'.",
         vocabChips: ["favourite", "enjoy", "relaxing", "fun", "because", "music", "cricket"],
         keywords: ["favourite", "favorite", "love", "like", "enjoy", "because", "best", "hobby", "food", "movie", "sport", "music"],
+        faqs: [
+          { patterns: ["more than one", "two hobbies", "many"], answer: "Yes, you can mention two! Just say: 'I love listening to music and playing cricket because they keep me happy and active.'" },
+          { patterns: ["favourite", "favorite", "spelling"], answer: "Both spellings are correct! 'Favourite' is British/Indian English, and 'favorite' is American English." }
+        ],
         bestWays: [
           { label: "Natural & Everyday", text: "My favourite hobby is listening to music because it makes me feel calm and happy." },
           { label: "Expressive & Clear", text: "I really love playing cricket with my friends—it's exciting, keeps me active, and refreshes my mind." },
@@ -1551,8 +1750,13 @@
         category: "story",
         prompt: (name) => `${name}, describe a place you visited recently or a trip you would love to plan. What made it special?`,
         hint: "Mention where you went (or want to go), who joined you, and one highlight.",
+        quickTip: "Include 3 quick details: Place + Who + One thing you loved.",
         vocabChips: ["visited", "beautiful", "peaceful", "family", "memorable", "weather", "plan"],
         keywords: ["trip", "visit", "visited", "place", "beautiful", "go", "going", "plan", "family", "friends", "travel", "enjoy"],
+        faqs: [
+          { patterns: ["never visited", "not travelled", "haven't been"], answer: "No problem! Describe a place you would love to visit in the future, like: 'I would love to plan a trip to Goa with my friends to see the beaches.'" },
+          { patterns: ["past tense", "visited", "went"], answer: "For past trips, use past tense words like 'visited', 'went', 'enjoyed', 'saw', and 'ate'." }
+        ],
         bestWays: [
           { label: "Natural & Everyday", text: "I visited Lonavala with my family. The weather was cool and the hills looked very beautiful." },
           { label: "Expressive & Clear", text: "I'm planning a weekend trip to Mahabaleshwar—I love the greenery, fresh air, and tasty local food there." },
@@ -1566,8 +1770,13 @@
         category: "polite_request",
         prompt: (name) => `${name}, you did not understand a topic in class today. Politely ask your teacher to explain it again.`,
         hint: "Start with 'Excuse me Sir/Ma'am' and politely ask about your doubt.",
+        quickTip: "Be respectful and specific—mention which part or step confused you.",
         vocabChips: ["Excuse me", "Sir", "Ma'am", "doubt", "explain", "again", "thank you"],
         keywords: ["sir", "ma'am", "madam", "teacher", "doubt", "explain", "again", "please", "could", "understand", "thank"],
+        faqs: [
+          { patterns: ["shy", "scared to ask", "afraid"], answer: "Teachers appreciate students who ask questions! Start simply with: 'Excuse me Sir, could you please explain the last step once more?'" },
+          { patterns: ["doubt", "question"], answer: "In Indian English we often say 'I have a doubt.' Globally, 'I have a question' is also very clear and natural." }
+        ],
         bestWays: [
           { label: "Natural & Everyday", text: "Excuse me Sir, I have a small doubt. Could you please explain this topic again? Thank you." },
           { label: "Expressive & Clear", text: "Sorry to disturb you, Ma'am. I didn't fully understand the last step—could you show it once more, please?" },
@@ -1581,8 +1790,13 @@
         category: "empathy",
         prompt: (name) => `${name}, your close friend is feeling stressed before an exam. Comfort and encourage them warmly.`,
         hint: "Acknowledge their feelings and remind them you believe in them.",
+        quickTip: "First show empathy ('I understand you feel stressed'), then encourage ('You can do it!').",
         vocabChips: ["don't worry", "believe in you", "calm", "step by step", "here for you", "best"],
         keywords: ["worry", "calm", "believe", "help", "together", "friend", "exam", "best", "break", "good", "can"],
+        faqs: [
+          { patterns: ["what not to say", "avoid"], answer: "Avoid saying 'Don't be silly' or 'It's so easy.' Instead, validate their feeling first: 'I know it feels tough right now, but I believe in you.'" },
+          { patterns: ["encourage", "comfort"], answer: "Offering small practical help—like 'Let's revise together for 20 minutes'—makes your support feel genuine." }
+        ],
         bestWays: [
           { label: "Natural & Everyday", text: "Don't worry, my friend. You studied hard and I know you will do well." },
           { label: "Expressive & Clear", text: "Take a deep breath—I'm right here with you. Let's revise the important points together, one step at a time." },
@@ -1596,8 +1810,13 @@
         category: "casual",
         prompt: (name) => `${name}, call a friend over the phone to greet them and ask how their week has been.`,
         hint: "Greet warmly, say why you called, and ask a friendly question.",
+        quickTip: "Use the 3-step phone opener: Warm Greeting + Check availability/reason + Friendly Question.",
         vocabChips: ["Hi", "long time", "this week", "free", "catch up", "talk soon"],
         keywords: ["hi", "hello", "hey", "call", "calling", "week", "how", "free", "catch", "talk", "care"],
+        faqs: [
+          { patterns: ["end a call", "hang up", "goodbye"], answer: "You can end politely by saying: 'It was lovely talking to you! Let's catch up again soon. Take care, bye!'" },
+          { patterns: ["busy", "good time"], answer: "Asking 'Is this a good time to talk?' is a great soft skill—it shows respect for your friend's schedule." }
+        ],
         bestWays: [
           { label: "Natural & Everyday", text: "Hi! How are you doing? I called to check how your week is going." },
           { label: "Expressive & Clear", text: "Hey! It's been a while since we spoke. How have you been? Let's catch up soon!" },
@@ -1609,13 +1828,18 @@
         id: "M9",
         title: "Asking for directions",
         category: "polite_request",
-        prompt: (name) => `${name}, you are in Mumbai and need to reach Siddhivinayak Temple in Dadar or Andheri Shoppers Stop from the station. Politely ask someone for directions.`,
+        prompt: (name) => `${name}, you are in Mumbai and need to reach Siddhivinayak Temple in Dadar or Churchgate from Bandra. Politely ask someone for directions.`,
         hint: "Use 'Excuse me', name your destination, and ask which train, metro, or turn to take.",
-        vocabChips: ["Excuse me", "Dadar", "Andheri", "Siddhivinayak", "metro", "train", "thank you"],
-        keywords: ["excuse", "please", "way", "reach", "direction", "dadar", "siddhivinayak", "andheri", "shoppers", "station", "metro", "train", "thank"],
+        quickTip: "Say 'Excuse me, could you please tell me how to reach [place]?' and thank them.",
+        vocabChips: ["Excuse me", "Dadar", "Bandra", "Churchgate", "Siddhivinayak", "metro", "train", "thank you"],
+        keywords: ["excuse", "please", "way", "reach", "direction", "dadar", "siddhivinayak", "bandra", "churchgate", "andheri", "station", "metro", "train", "thank"],
+        faqs: [
+          { patterns: ["mumbai", "local train", "which train", "metro", "auto"], answer: "In Mumbai, Dadar is well-connected by Western and Central local trains, and Siddhivinayak Temple is in Prabhadevi near Dadar. From Bandra to Churchgate, take a Western Line fast or slow local going south." },
+          { patterns: ["didn't understand", "too fast", "repeat"], answer: "You can politely say: 'Sorry, I'm new here. Could you please repeat that slowly? Thank you!'" }
+        ],
         bestWays: [
           { label: "Natural & Everyday", text: "Excuse me, could you please tell me how to reach Siddhivinayak Temple from Dadar station? Thank you." },
-          { label: "Expressive & Clear", text: "Hi, sorry to bother you! Should I take the Metro or a local train to reach Andheri Shoppers Stop? Thanks a lot!" },
+          { label: "Expressive & Clear", text: "Hi, sorry to bother you! Should I take a fast or slow local train from Bandra to Churchgate? Thanks a lot!" },
           { label: "Polite & Professional", text: "Excuse me, I'm new to this area. Could you kindly guide me on the quickest route to Siddhivinayak Temple in Dadar? I really appreciate it." }
         ],
         modelAnswer: "Excuse me, could you please tell me how to reach Siddhivinayak Temple from Dadar station? Thank you."
@@ -1626,8 +1850,13 @@
         category: "professional",
         prompt: (name) => `${name}, you are at a bank branch to open a savings account. Politely ask the bank officer what documents are needed.`,
         hint: "Greet the officer formally and mention 'savings account' and 'documents'.",
+        quickTip: "Open with 'Good morning Sir/Ma'am', state your purpose clearly, and ask for the checklist.",
         vocabChips: ["Good morning", "savings account", "documents", "Aadhaar", "PAN card", "form", "thank you"],
         keywords: ["bank", "account", "savings", "open", "form", "document", "documents", "aadhaar", "pan", "please", "thank", "morning", "sir", "ma'am"],
+        faqs: [
+          { patterns: ["what documents", "which documents", "kyc", "required"], answer: "In India, banks generally ask for KYC documents: Aadhaar Card, PAN Card, passport-size photos, and address proof. Requirements can vary slightly by bank." },
+          { patterns: ["savings vs current", "difference between savings", "current account"], answer: "A savings account is for personal use and earns interest on your balance. A current account is mainly for businesses with frequent daily transactions." }
+        ],
         bestWays: [
           { label: "Natural & Everyday", text: "Good morning Sir, I want to open a savings account. Please tell me which documents I need." },
           { label: "Expressive & Clear", text: "Hello Ma'am, I'd like to open a new student savings account here. Could you share the form and checklist, please?" },
@@ -1641,8 +1870,13 @@
         category: "polite_request",
         prompt: (name) => `${name}, you are at the college office counter. Politely ask for the admission or scholarship form and its last date.`,
         hint: "Ask for the form and politely confirm the submission deadline.",
+        quickTip: "Ask two polite things in one breath: the form itself and the last date to submit it.",
         vocabChips: ["Excuse me", "admission form", "scholarship", "last date", "submit", "thank you"],
         keywords: ["form", "college", "admission", "scholarship", "last date", "submit", "please", "may", "could", "sir", "ma'am", "thank"],
+        faqs: [
+          { patterns: ["college documents", "admission documents", "what documents"], answer: "Colleges usually ask for marksheets, leaving/transfer certificate, Aadhaar card, passport photos, and income/caste certificate if applying for a scholarship." },
+          { patterns: ["may i", "can i"], answer: "'May I please have...' sounds extra polite and formal at a college office counter." }
+        ],
         bestWays: [
           { label: "Natural & Everyday", text: "Excuse me Sir, may I please have the college admission form? What is the last date to submit it?" },
           { label: "Expressive & Clear", text: "Good morning Ma'am! I'm here to collect the scholarship form. Could you also tell me where to submit it, please?" },
@@ -1656,8 +1890,13 @@
         category: "polite_request",
         prompt: (name) => `${name}, call a clinic reception to politely book a doctor's appointment for tomorrow evening.`,
         hint: "Mention the day, preferred time, and politely ask for an available slot.",
+        quickTip: "Share your name, preferred day/time ('tomorrow evening'), and ask to confirm the slot.",
         vocabChips: ["appointment", "doctor", "tomorrow", "evening", "slot", "available", "thank you"],
         keywords: ["appointment", "doctor", "book", "tomorrow", "evening", "clinic", "time", "slot", "please", "thank"],
+        faqs: [
+          { patterns: ["what details", "what to tell", "share with clinic"], answer: "Share your full name, phone number, preferred day/time, and a brief reason for the visit (like a general check-up or fever)." },
+          { patterns: ["cancel", "reschedule"], answer: "Say politely: 'Hello, I need to reschedule my appointment from tomorrow evening to Friday morning. Is a slot available?'" }
+        ],
         bestWays: [
           { label: "Natural & Everyday", text: "Hello, please book a doctor's appointment for me tomorrow evening. Thank you." },
           { label: "Expressive & Clear", text: "Good afternoon! I'd like to schedule an appointment with Dr. Sharma for tomorrow evening—do you have a free slot?" },
@@ -1671,8 +1910,12 @@
         category: "casual",
         prompt: (name) => `${name}, suggest a fun weekend plan with your friends or family—mention the day, place, and activity.`,
         hint: "Start with 'Let's plan...' or 'How about we...' and suggest a day.",
+        quickTip: "Suggest a day + activity + ask if everyone is free.",
         vocabChips: ["weekend", "Sunday", "dinner", "movie", "park", "free", "together"],
         keywords: ["plan", "weekend", "sunday", "saturday", "meet", "movie", "dinner", "lunch", "family", "friends", "free", "go"],
+        faqs: [
+          { patterns: ["how to suggest", "polite way to say no"], answer: "To suggest, use 'How about...' or 'Shall we...?'. If you're busy, say: 'I'd love to come, but I'm busy this Sunday. How about next week?'" }
+        ],
         bestWays: [
           { label: "Natural & Everyday", text: "Let's go for dinner together this Sunday evening. Are you all free?" },
           { label: "Expressive & Clear", text: "How about we watch a movie this Saturday and grab some snacks after? It'll be so much fun!" },
@@ -1684,13 +1927,18 @@
         id: "M14",
         title: "Expressing Opinions - 1",
         category: "opinion",
-        prompt: (name) => `${name}, do you think social media helps students learn or distracts them from studying? Share your opinion and a reason.`,
+        prompt: (name) => `${name}, do you think smartphones and social media help students learn or distract them? Share your opinion and a reason.`,
         hint: "Use 'In my opinion...' or 'I think...' and explain why with 'because'.",
-        vocabChips: ["In my opinion", "social media", "distract", "useful", "balance", "focus", "because"],
-        keywords: ["social media", "study", "focus", "distract", "learn", "help", "opinion", "think", "agree", "disagree", "balance", "because"],
+        quickTip: "Use the ORE method: Opinion + Reason + short Example.",
+        vocabChips: ["In my opinion", "social media", "smartphones", "distract", "useful", "balance", "because"],
+        keywords: ["social media", "smartphone", "smartphones", "phone", "study", "focus", "distract", "learn", "help", "opinion", "think", "agree", "disagree", "balance", "because"],
+        faqs: [
+          { patterns: ["can i disagree", "how to disagree"], answer: "Yes! Disagreeing respectfully is a great soft skill. Say: 'I see your point, but in my opinion...' or 'I respectfully disagree because...'" },
+          { patterns: ["how to give reason", "both sides"], answer: "You can share a balanced view: 'While social media can distract us, it is also very useful for learning if we set time limits.'" }
+        ],
         bestWays: [
           { label: "Natural & Everyday", text: "I think social media distracts students if they use it too much, so we should limit our screen time." },
-          { label: "Expressive & Clear", text: "In my view, social media can actually be helpful for learning, as long as we stay disciplined and keep a balance." },
+          { label: "Expressive & Clear", text: "In my view, smartphones and social media can actually help us learn, as long as we stay disciplined and keep a balance." },
           { label: "Polite & Professional", text: "While I agree that social media offers great study resources, I believe students should use it wisely so it doesn't hurt their focus." }
         ],
         modelAnswer: "In my view, social media can be helpful for learning, as long as students stay disciplined and keep a balance."
@@ -1699,10 +1947,15 @@
         id: "M15",
         title: "Expressing Opinions – 2",
         category: "opinion",
-        prompt: (name) => `${name}, which do you prefer—online learning or classroom learning? Explain your view clearly.`,
+        prompt: (name) => `${name}, which do you prefer—online classes or classroom learning? Explain your view clearly.`,
         hint: "State which one you prefer and give one strong reason.",
+        quickTip: "Choose your preference clearly first, then compare one benefit using 'because'.",
         vocabChips: ["I prefer", "classroom", "online", "teachers", "flexible", "focus", "because"],
         keywords: ["online", "classroom", "offline", "prefer", "better", "teacher", "focus", "flexible", "think", "because", "opinion"],
+        faqs: [
+          { patterns: ["can i choose both", "mix of both"], answer: "Definitely! Saying 'I believe a mix of both works best—classroom learning for interaction and online classes for flexibility' is a very mature answer." },
+          { patterns: ["can i disagree", "why"], answer: "Of course! There is no single right opinion—just support your view politely with one clear reason." }
+        ],
         bestWays: [
           { label: "Natural & Everyday", text: "I prefer classroom learning because I can ask teachers my doubts directly and focus better." },
           { label: "Expressive & Clear", text: "Online classes are convenient and save travel time, but I still enjoy sitting with friends in a real classroom." },
@@ -1714,25 +1967,15 @@
         id: "M16",
         title: "Expressing Opinions - 3",
         category: "opinion",
-        prompt: (name) => `${name}, do you think AI is helpful for students? Share your opinion and explain how students should use it.`,
-        hint: "Say whether you agree AI is helpful, and mention one responsible way to use it.",
-        vocabChips: ["AI", "helpful", "learn", "practice", "wisely", "understand", "because"],
-        keywords: ["ai", "helpful", "student", "students", "learn", "practice", "tool", "copy", "wisely", "opinion", "think", "because"],
-        bestWays: [
-          { label: "Natural & Everyday", text: "Yes, AI is very helpful for students if we use it to understand difficult topics instead of just copying." },
-          { label: "Expressive & Clear", text: "I think AI is an amazing learning partner—it helps us practice English, clarify doubts, and save time when used wisely." },
-          { label: "Polite & Professional", text: "In my opinion, AI supports modern education very well, provided students verify the answers and continue thinking independently." }
-        ],
-        modelAnswer: "Yes, AI is very helpful for students if we use it to understand difficult topics instead of just copying."
-      },
-      {
-        id: "M17",
-        title: "Expressing Opinions - 4",
-        category: "opinion",
-        prompt: (name) => `${name}, do you enjoy teamwork or working alone? Tell me why.`,
+        prompt: (name) => `${name}, do you prefer teamwork or working alone? Share your opinion and tell me why.`,
         hint: "Choose teamwork, working alone, or a mix—and share one reason.",
+        quickTip: "State your choice + one strength of working that way.",
         vocabChips: ["teamwork", "alone", "ideas", "support", "focus", "share", "because"],
         keywords: ["team", "teamwork", "alone", "group", "ideas", "share", "focus", "prefer", "think", "because"],
+        faqs: [
+          { patterns: ["can i disagree", "working alone better"], answer: "Yes! Working alone is great for deep focus and quiet thinking, while teamwork shines when solving big creative tasks." },
+          { patterns: ["how to give reason"], answer: "Try connecting your choice to a result: 'because we finish faster', 'because I concentrate better', or 'because we learn from each other'." }
+        ],
         bestWays: [
           { label: "Natural & Everyday", text: "I prefer working in a team because we can share ideas and finish the work faster." },
           { label: "Expressive & Clear", text: "I like working alone for quiet focus, though teamwork is great when we need creative ideas and support." },
@@ -1741,13 +1984,38 @@
         modelAnswer: "I prefer working in a team because we can share ideas and finish the work faster."
       },
       {
+        id: "M17",
+        title: "Expressing Opinions - 4",
+        category: "opinion",
+        prompt: (name) => `${name}, do you think part-time jobs or internships during college are a good idea? Share your opinion and reason.`,
+        hint: "Say whether you agree and mention one benefit or challenge (like time management).",
+        quickTip: "Mention practical experience, confidence, or balancing studies with work.",
+        vocabChips: ["internships", "part-time", "experience", "confidence", "studies", "balance", "because"],
+        keywords: ["part-time", "internship", "internships", "job", "college", "experience", "learn", "balance", "studies", "money", "opinion", "think", "because"],
+        faqs: [
+          { patterns: ["no time", "affect studies", "balance"], answer: "That's a strong point! You can say: 'Internships are useful during holidays or weekends, as long as they don't affect exam preparation.'" },
+          { patterns: ["benefit", "advantage"], answer: "Internships give real-world experience, build confidence, improve communication, and make your CV much stronger." }
+        ],
+        bestWays: [
+          { label: "Natural & Everyday", text: "Yes, internships are a good idea because they give us real work experience and boost our confidence." },
+          { label: "Expressive & Clear", text: "I think part-time jobs help students become independent, as long as we manage our time and don't neglect our studies." },
+          { label: "Polite & Professional", text: "In my opinion, college internships bridge the gap between classroom theory and workplace skills, preparing us well for future careers." }
+        ],
+        modelAnswer: "Yes, internships are a good idea because they give us real work experience and boost our confidence."
+      },
+      {
         id: "M18",
         title: "Making a CV",
         category: "professional",
         prompt: (name) => `${name}, imagine you are writing the top summary of your CV. Share your education, one key skill, and your career goal.`,
         hint: "Structure it as: who you are + your key skills + the opportunity you seek.",
+        quickTip: "Use the 3-part formula: Degree/Student status + 1–2 Key Skills + Career Goal.",
         vocabChips: ["student", "graduate", "skills", "communication", "computer", "hardworking", "opportunity"],
         keywords: ["cv", "resume", "student", "graduate", "skill", "skills", "hardworking", "computer", "communication", "goal", "job", "internship"],
+        faqs: [
+          { patterns: ["no experience", "fresher", "nothing to write"], answer: "As a fresher, focus on your education, college projects, internships, computer/language skills, and strengths like teamwork or quick learning." },
+          { patterns: ["how long", "pages", "length", "sections"], answer: "Keep a fresher CV to 1 clean page. Include: Contact Info, Summary/Objective, Education, Skills, Projects/Internships, and Achievements." }
+        ],
         bestWays: [
           { label: "Natural & Everyday", text: "I am a final-year student with good computer and communication skills. I am looking for a beginner job." },
           { label: "Expressive & Clear", text: "I'm a hardworking graduate who loves teamwork and problem-solving, excited to start my career and learn new skills." },
@@ -1761,8 +2029,13 @@
         category: "professional",
         prompt: (name) => `${name}, welcome to the interview! Tell me about yourself and mention one of your biggest strengths.`,
         hint: "Thank the interviewer, introduce yourself, and share 1–2 strengths.",
+        quickTip: "Keep it around 30–60 seconds: Thank them + Present background + 1–2 Strengths.",
         vocabChips: ["thank you", "opportunity", "strength", "quick learner", "punctual", "honest", "team"],
         keywords: ["thank", "opportunity", "strength", "name", "student", "learner", "punctual", "honest", "team", "work", "hardworking"],
+        faqs: [
+          { patterns: ["how long", "seconds", "minutes"], answer: "Aim for 30 to 60 seconds—clear, confident, and focused on your education, skills, and strengths." },
+          { patterns: ["myself", "my name is"], answer: "Avoid saying 'Myself Rajesh.' In interviews, always say 'My name is Rajesh' or 'I am Rajesh'—it sounds much more professional." }
+        ],
         bestWays: [
           { label: "Natural & Everyday", text: "Thank you for this opportunity. I am a hardworking student and a quick learner." },
           { label: "Expressive & Clear", text: "Thanks for having me today! I enjoy working with people, stay punctual, and always keep a positive attitude." },
@@ -1774,22 +2047,27 @@
         id: "M20",
         title: "Interview - 2",
         category: "professional",
-        prompt: (name) => `${name}, final interview question: Why should we hire you, and what are your career goals?`,
-        hint: "Connect your dedication/skills to the company and mention how you want to grow.",
-        vocabChips: ["hire", "dedicated", "goals", "learn", "teamwork", "responsible", "contribute", "thank you"],
-        keywords: ["hire", "goal", "goals", "career", "team", "responsible", "dedicated", "work", "thank", "grow", "learn"],
-        bestWays: [
-          { label: "Natural & Everyday", text: "You should hire me because I am honest, punctual, and ready to learn. My goal is to grow with the company." },
-          { label: "Expressive & Clear", text: "I bring strong energy, teamwork, and a real passion for learning, and I want to build a long-term career here." },
-          { label: "Polite & Professional", text: "You should hire me for my dedication, adaptability, and teamwork. My goal is to add real value while growing professionally. Thank you." }
+        prompt: (name) => `${name}, final interview question: Why should we hire you, and how do you handle a challenge?`,
+        hint: "Connect your dedication/skills to the company and mention staying calm and learning.",
+        quickTip: "Highlight 2 strengths + your calm problem-solving attitude + desire to grow.",
+        vocabChips: ["hire", "dedicated", "challenge", "calm", "learn", "teamwork", "contribute", "thank you"],
+        keywords: ["hire", "goal", "goals", "challenge", "calm", "team", "responsible", "dedicated", "work", "thank", "grow", "learn"],
+        faqs: [
+          { patterns: ["technical answer", "don't know in interview", "if i don't know"], answer: "Be honest and positive! Say: 'I am not completely sure about this right now, but I would love to learn it quickly and find the right solution.'" },
+          { patterns: ["salary", "package", "ctc"], answer: "As a fresher, you can politely say: 'My priority is learning and growing in this role, and I am comfortable with the company's standard package for this position.'" }
         ],
-        modelAnswer: "You should hire me for my dedication, adaptability, and teamwork. My goal is to add real value while growing professionally."
+        bestWays: [
+          { label: "Natural & Everyday", text: "You should hire me because I am honest, punctual, and ready to learn. When I face a challenge, I stay calm and ask for guidance if needed." },
+          { label: "Expressive & Clear", text: "I bring strong energy, teamwork, and a real passion for learning. Challenges motivate me to think creatively and improve." },
+          { label: "Polite & Professional", text: "You should hire me for my dedication, adaptability, and teamwork. I handle challenges calmly by breaking them into smaller steps. Thank you." }
+        ],
+        modelAnswer: "You should hire me for my dedication, adaptability, and teamwork. I handle challenges calmly by breaking them into smaller steps."
       }
     ];
 
-    // Startup validation check: guarantee every module has 3 valid bestWays + modelAnswer
+    // Startup validation check: guarantee every module has 3 valid bestWays, modelAnswer, quickTip & faqs
     (function validateModules() {
-      MODULES.forEach((mod, i) => {
+      MODULES.forEach((mod) => {
         if (!Array.isArray(mod.bestWays) || mod.bestWays.length !== 3) {
           mod.bestWays = [
             { label: "Natural & Everyday", text: "Thank you for asking! I am practicing speaking English clearly today." },
@@ -1801,9 +2079,9 @@
           label: safeText(b && b.label, ["Natural & Everyday", "Expressive & Clear", "Polite & Professional"][idx]),
           text: safeText(b && b.text, safeText(mod.modelAnswer, "Thank you for asking!"))
         }));
-        if (!safeText(mod.modelAnswer)) {
-          mod.modelAnswer = mod.bestWays[0].text;
-        }
+        if (!safeText(mod.modelAnswer)) mod.modelAnswer = mod.bestWays[0].text;
+        if (!safeText(mod.quickTip)) mod.quickTip = safeText(mod.hint, "Speak clearly and use one complete sentence.");
+        if (!Array.isArray(mod.faqs)) mod.faqs = [];
       });
     })();
 
@@ -1815,6 +2093,7 @@
       phase: "ASK_NAME", // "ASK_NAME" | "MODULE"
       currentModuleIdx: 0,
       scores: {},
+      guidedIds: {}, // Track modules where student used "I don't know" help (without penalty)
       autoSpeakFeedback: true,
       selectedVoicePref: "__auto_en-IN_female",
       speechPitch: 1.08,
@@ -1855,6 +2134,8 @@
     const liveBannerText = document.getElementById("live-banner-text");
     const cancelAutosendBtn = document.getElementById("cancel-autosend-btn");
     const voiceNotice = document.getElementById("voice-notice");
+    const barHintBtn = document.getElementById("bar-hint-btn");
+    const barIdkBtn = document.getElementById("bar-idk-btn");
     const hintToggleBtn = document.getElementById("hint-toggle-btn");
     const userInput = document.getElementById("user-input");
     const micBtn = document.getElementById("mic-btn");
@@ -1888,7 +2169,282 @@
     const restartBtn = document.getElementById("restart-btn");
 
     /*************************************************************************
-     * 4. INDIAN FEMALE (en-IN) MOBILE-SAFE TTS ENGINE
+     * 5. FEATURE 1 (SMART Q&A ENGINE) & FEATURE 2 ("I DON'T KNOW" DETECTOR)
+     *************************************************************************/
+    const MINI_DICTIONARY = {
+      confident: { def: "Feeling sure about your own abilities and speaking without fear.", ex: "She sounded confident during her interview." },
+      polite: { def: "Showing good manners and respect to others when you speak.", ex: "Please use polite words like 'excuse me' and 'thank you'." },
+      empathy: { def: "Understanding and sharing the feelings of another person.", ex: "Good friends show empathy when you are stressed." },
+      counselling: { def: "Listening carefully and giving helpful, supportive advice.", ex: "He is counselling his friend before the exam." },
+      resume: { def: "A short 1–2 page summary of your education, skills, and achievements.", ex: "Bring a printed copy of your resume to the interview." },
+      cv: { def: "Curriculum Vitae—a structured document listing your education, skills, and experience.", ex: "Keep your fresher CV neat and easy to read." },
+      interview: { def: "A formal conversation where an employer asks questions to see if you fit the job.", ex: "Practice smiling and speaking clearly for your interview." },
+      opinion: { def: "Your personal belief or point of view about a topic.", ex: "In my opinion, teamwork makes work faster." },
+      appointment: { def: "A fixed day and time booked to meet someone, like a doctor.", ex: "I booked a doctor's appointment for tomorrow evening." },
+      doubt: { def: "A feeling of uncertainty or something you do not understand yet.", ex: "Excuse me Sir, I have a small doubt." },
+      fluent: { def: "Able to speak a language smoothly, easily, and clearly.", ex: "Daily practice helps you become fluent in English." },
+      fluency: { def: "The ability to speak smoothly without long pauses or hesitation.", ex: "Focus on fluency first, then improve your grammar." },
+      clarity: { def: "Speaking clearly so the listener understands your exact message.", ex: "Slow down slightly for better clarity." },
+      tone: { def: "The feeling or attitude your voice carries (warm, polite, rude, calm).", ex: "A warm tone makes people feel respected." },
+      strength: { def: "Something you are naturally good at, like teamwork or punctuality.", ex: "My biggest strength is being a quick learner." },
+      weakness: { def: "An area you are still improving, like public speaking or nervousness.", ex: "I'm working on my weakness of speaking too fast." },
+      kyc: { def: "Know Your Customer—identity and address verification required by banks.", ex: "Bring your Aadhaar and PAN card for bank KYC." },
+      pan: { def: "Permanent Account Number—a 10-character Indian tax identity card.", ex: "Banks ask for your PAN card when opening an account." },
+      aadhaar: { def: "A 12-digit unique identity number issued to residents of India.", ex: "My Aadhaar card serves as ID and address proof." },
+      account: { def: "A safe place at a bank where you keep and manage your money.", ex: "I want to open a student savings account." },
+      deadline: { def: "The final date or time to submit a form or complete a task.", ex: "What is the deadline for the scholarship form?" },
+      feedback: { def: "Helpful comments about what you did well and how to improve.", ex: "Thank you for the feedback, Coach Maya!" },
+      gratitude: { def: "The feeling of being genuinely thankful.", ex: "Saying 'I appreciate your help' shows gratitude." },
+      anxious: { def: "Feeling worried or nervous about something happening soon.", ex: "I feel a little anxious before exams." },
+      overwhelmed: { def: "Feeling like you have too much to handle all at once.", ex: "Take a deep breath when you feel overwhelmed." },
+      relieved: { def: "Feeling relaxed and happy after a worry has ended.", ex: "I felt relieved after finishing my presentation." },
+      proud: { def: "Feeling happy and satisfied because you achieved something good.", ex: "I am proud of completing my project on time." },
+      frustrated: { def: "Feeling upset or annoyed when something is difficult.", ex: "It's okay to feel frustrated—just keep trying." },
+      itinerary: { def: "A planned schedule or list of places for a trip.", ex: "We made a weekend itinerary for Lonavala." },
+      sightseeing: { def: "Visiting interesting or famous places while travelling.", ex: "We went sightseeing in South Mumbai." },
+      reservation: { def: "Booking a table, ticket, or room in advance.", ex: "We have a dinner reservation for 8 PM." },
+      vegetarian: { def: "Food that contains no meat, fish, or poultry.", ex: "Could I please have a vegetarian meal?" },
+      prospectus: { def: "A booklet from a college with details about courses and admissions.", ex: "I picked up the admission prospectus from the office." },
+      transcript: { def: "An official record of your grades and subjects from school or college.", ex: "Submit a copy of your transcript with the form." },
+      commute: { def: "To travel regularly between home and college or work.", ex: "Many students commute by Mumbai local train." },
+      suburban: { def: "Relating to residential areas around a big city.", ex: "Mumbai has a busy suburban railway network." },
+      metro: { def: "A modern city rail system for fast travel.", ex: "You can take the Metro to reach Andheri quickly." },
+      formal: { def: "Respectful, polite style used in offices, banks, and interviews.", ex: "Use formal language when speaking to a bank officer." },
+      informal: { def: "Friendly, relaxed style used with close friends and family.", ex: "We use informal English on a phone call with friends." },
+      hesitation: { def: "Pausing nervously before speaking or acting.", ex: "Practice aloud to reduce hesitation." },
+      articulation: { def: "Pronouncing words clearly and distinctly.", ex: "Slow articulation makes your English easy to follow." },
+      "active listening": { def: "Paying full attention to the speaker without interrupting.", ex: "Active listening shows genuine respect." },
+      "soft skill": { def: "A personal skill like communication, teamwork, politeness, or empathy.", ex: "Soft skills help you succeed in any career." },
+      "body language": { def: "How you communicate through posture, smiles, and hand gestures.", ex: "Open body language shows confidence." },
+      "eye contact": { def: "Looking warmly at the person you are speaking with.", ex: "Good eye contact builds trust in an interview." },
+      fresher: { def: "A student or recent graduate looking for their first job.", ex: "As a fresher, highlight your skills and projects." },
+      portfolio: { def: "A collection of your best projects or work samples.", ex: "Share your design portfolio during the interview." },
+      extracurricular: { def: "Activities outside regular classes, like sports, drama, or clubs.", ex: "Mention your extracurricular activities on your CV." },
+      hobby: { def: "An activity you enjoy doing in your free time.", ex: "My favourite hobby is listening to music." },
+      symptom: { def: "A sign of illness, like a cough, headache, or fever.", ex: "Tell the doctor your main symptoms clearly." },
+      prescription: { def: "A doctor's written note listing the medicines you need.", ex: "The chemist gave medicines based on the prescription." },
+      dosage: { def: "The exact amount of medicine to take and how often.", ex: "Always ask about the correct dosage." },
+      fever: { def: "When your body temperature is higher than normal.", ex: "I have had a mild fever since yesterday." },
+      savings: { def: "Money kept in a bank account for future use.", ex: "I opened a savings account for my stipend." },
+      debit: { def: "Money taken out of your account, or a card linked to your bank balance.", ex: "You will receive a debit card after opening the account." },
+      passbook: { def: "A small book from the bank showing all your transactions.", ex: "Please update my bank passbook." },
+      cheque: { def: "A printed paper form used to pay money from your bank account.", ex: "You can request a cheque book from the branch." }
+    };
+
+    function normalizeText(raw) {
+      return safeText(raw, "")
+        .toLowerCase()
+        .replace(/[^a-z0-9\s']/g, " ")
+        .replace(/\s+/g, " ")
+        .trim();
+    }
+
+    /**
+     * FEATURE 2: Detect "I don't know" / stuck / help requests cleanly
+     * without falsely triggering on confident multi-sentence answers.
+     */
+    function detectDontKnow(rawText) {
+      const norm = normalizeText(rawText);
+      if (!norm) return false;
+      const words = norm.split(/\s+/).filter(Boolean);
+
+      const explicitHelpPhrases = [
+        "tell me the answer", "give me the answer", "show me the answer",
+        "help me", "please help", "you tell me", "just tell me",
+        "no clue", "no idea", "i have no idea", "mind is blank", "i am blank"
+      ];
+      if (explicitHelpPhrases.some((p) => norm.includes(p))) return true;
+
+      const idkPhrases = [
+        "i don't know", "i dont know", "dont know", "don't know",
+        "idk", "i do not know", "not sure", "i'm not sure", "im not sure",
+        "i am not sure", "can't think", "cant think", "blank",
+        "i forgot", "i am confused", "confused", "don't understand", "dont understand"
+      ];
+
+      const matchesPhrase = idkPhrases.some((p) => norm === p || norm.includes(p));
+      if (!matchesPhrase) return false;
+
+      // Trigger if message is short/hesitant (<= 10 words) OR starts with a hesitation
+      if (words.length <= 10) return true;
+      if (/^(i don't know|i dont know|dont know|don't know|idk|i do not know|uh|um|sorry|not sure)\b/.test(norm)) {
+        return true;
+      }
+      return false;
+    }
+
+    /**
+     * Check if a message is a genuine in-role speaking attempt for modules
+     * where asking a question IS the task (M2, M3, M6, M8, M9, M10, M11, M12, M13).
+     */
+    function isRoleplayQuestion(rawText, mod) {
+      if (!mod) return false;
+      const lower = normalizeText(rawText);
+      const map = {
+        M2: /\b(time|clock|excuse me|could you tell|tell me the time)\b/,
+        M3: /\b(order|menu|dosa|thali|paneer|water|tea|coffee|bill|spicy|have a)\b/,
+        M6: /\b(sir|ma'am|madam|teacher|explain|doubt|step|topic|again)\b/,
+        M8: /\b(hi|hello|hey|how are you|how is your week|free|catch up|good time to talk)\b/,
+        M9: /\b(reach|direction|route|dadar|siddhivinayak|bandra|churchgate|andheri|station|metro|train|bus)\b/,
+        M10: /\b(savings account|open an account|bank|branch|good morning|documents needed|form)\b/,
+        M11: /\b(admission form|scholarship form|college form|last date|submit|deadline)\b/,
+        M12: /\b(doctor|appointment|clinic|slot|tomorrow|evening|schedule|book)\b/,
+        M13: /\b(weekend|sunday|saturday|movie|dinner|lunch|park|free|let's|how about)\b/
+      };
+      const re = map[mod.id];
+      if (!re) return false;
+
+      // Clear meta-questions directed at Coach Maya should still be answered by Feature 1
+      const coachMeta = /\b(what does|meaning of|define |repeat|say again|what did you say|how do i answer|how should i|give me an example|sample answer|what should i say|is it correct|difference between|who are you|what is your name|what is my score|how many modules)\b/;
+      if (coachMeta.test(lower)) return false;
+
+      return re.test(lower);
+    }
+
+    /**
+     * FEATURE 1: Multi-layer offline Question Detection
+     */
+    function detectStudentQuestion(rawText, mod) {
+      const clean = safeText(rawText, "");
+      if (!clean) return null;
+      const lower = normalizeText(clean);
+
+      // 1. Repeat / clarify prompt
+      if (/\b(repeat|say again|what did you say|didn't hear|didnt hear|what is the question|what do i have to do|explain the question|what do you mean|what is this module)\b/.test(lower)) {
+        return { type: "repeat" };
+      }
+
+      // 2. How to answer / example / hint requests
+      if (/\b(how to answer|how should i answer|how do i start|give me an example|show example|sample answer|what should i say|can you give a hint|give me a hint)\b/.test(lower)) {
+        return { type: "how_to_answer" };
+      }
+
+      // 3. Offline Mini-Dictionary ("meaning of X", "what does X mean", "define X")
+      const dictMatch = lower.match(/(?:what is the meaning of|what does|meaning of|define)\s+([a-z\s]+?)(?:\s+mean)?$/);
+      if (dictMatch && dictMatch[1]) {
+        const term = dictMatch[1].trim().replace(/\b(the|a|an|word)\b/g, "").trim();
+        if (MINI_DICTIONARY[term]) {
+          return { type: "dictionary", term, entry: MINI_DICTIONARY[term] };
+        }
+        const partial = Object.keys(MINI_DICTIONARY).find((k) => term.includes(k) || k.includes(term));
+        if (partial && term.length >= 2) {
+          return { type: "dictionary", term: partial, entry: MINI_DICTIONARY[partial] };
+        }
+      }
+
+      // 4. Coach / Session Meta Questions
+      if (/\b(who are you|what is your name|who is coach maya)\b/.test(lower)) {
+        return { type: "coach_meta", answer: (name) => `I am Coach Maya, your friendly offline English and soft skills trainer! I'm here to help you practice speaking with confidence, ${name}.` };
+      }
+      if (/\b(what is my name|do you know my name)\b/.test(lower)) {
+        return { type: "coach_meta", answer: (name) => (state.studentName ? `Your name is ${name}! And I'm so glad to practice with you.` : "You haven't told me your name yet! Just type or say your first name.") };
+      }
+      if (/\b(what is my score|my score|how am i doing)\b/.test(lower)) {
+        return {
+          type: "coach_meta",
+          answer: (name) => {
+            const keys = Object.keys(state.scores);
+            if (!keys.length) return `You haven't scored a module yet, ${name}. Try answering this module to earn your first score!`;
+            const avg = (keys.reduce((a, k) => a + state.scores[k].total, 0) / keys.length).toFixed(1);
+            return `Great work so far, ${name}! You have completed ${keys.length} of ${MODULES.length} modules with an average score of ${avg} out of 10.`;
+          }
+        };
+      }
+      if (/\b(how many modules|total modules)\b/.test(lower)) {
+        return { type: "coach_meta", answer: () => `There are ${MODULES.length} practical soft-skills modules covering everyday conversations, emotions, opinions, CV writing, and interviews.` };
+      }
+      if (/\b(how to change voice|change voice|still british|british voice|indian voice)\b/.test(lower)) {
+        return { type: "coach_meta", answer: () => `Tap the Voice button in the top bar to switch voices, tone, or speed. On Android, install the English (India) voice pack under Settings → Text-to-speech output → Speech Services by Google.` };
+      }
+      if (/\b(what date is it|what day is it|today's date)\b/.test(lower)) {
+        return { type: "coach_meta", answer: () => `Today is ${new Date().toLocaleDateString("en-IN", { weekday: "long", day: "numeric", month: "long", year: "numeric" })}.` };
+      }
+      if (mod && mod.id !== "M2" && /\b(what time is it|current time)\b/.test(lower)) {
+        return { type: "coach_meta", answer: () => `It is ${new Date().toLocaleTimeString("en-IN", { hour: "numeric", minute: "2-digit" })} right now.` };
+      }
+      if (/\b(how are you)\b/.test(lower) && state.phase === "ASK_NAME") {
+        return { type: "coach_meta", answer: () => `I am doing wonderful, thank you for asking! What is your name so we can get started?` };
+      }
+
+      // 5. Grammar / Indian-English FAQ checks
+      if (/\b(revert|revert back)\b/.test(lower) && (clean.includes("?") || /\b(difference|correct|better)\b/.test(lower))) {
+        return { type: "faq", answer: `In professional global English, say "reply" or "get back to you" instead of "revert back"—since "revert" already means to go back.` };
+      }
+      if (/\b(pass out|passed out)\b/.test(lower) && (clean.includes("?") || /\b(difference|correct|better)\b/.test(lower))) {
+        return { type: "faq", answer: `In global English, "pass out" means to faint. Say "graduated" instead—for example: "I graduated in 2025."` };
+      }
+      if (/\b(cousin brother|cousin sister)\b/.test(lower)) {
+        return { type: "faq", answer: `Simply say "cousin" instead of "cousin brother" or "cousin sister"—for example: "He is my cousin."` };
+      }
+      if (/\b(can and could|can vs could|difference between can and could)\b/.test(lower)) {
+        return { type: "faq", answer: `"Can" is casual (with friends), while "Could" is more polite (with teachers, strangers, or in offices). Example: "Could you please help me?"` };
+      }
+      if (/\b(sorry and excuse me|sorry vs excuse me|difference between sorry and excuse me)\b/.test(lower)) {
+        return { type: "faq", answer: `Use "Excuse me" BEFORE interrupting or asking someone for help. Use "Sorry" AFTER making a mistake.` };
+      }
+      if (/\b(improve|better at)\b/.test(lower) && /\b(english|speaking|fluency|vocabulary|pronunciation|confidence)\b/.test(lower)) {
+        return { type: "faq", answer: `Practice speaking aloud for 10 minutes daily, learn 3 new words in sentences, listen to clear Indian English speakers, and don't fear small mistakes—fluency grows with practice!` };
+      }
+      if (/\b(nervous|fear|stage fright|shy|scared)\b/.test(lower) && (clean.includes("?") || /\b(how|overcome|tip|help)\b/.test(lower))) {
+        return { type: "faq", answer: `Take one slow breath before speaking, slow down your speed slightly, and practice out loud in front of a mirror. Even confident speakers start small!` };
+      }
+
+      // 6. Module-specific FAQs
+      if (mod && Array.isArray(mod.faqs)) {
+        for (const faq of mod.faqs) {
+          if (faq.patterns.some((p) => lower.includes(p))) {
+            return { type: "module_faq", answer: faq.answer };
+          }
+        }
+      }
+
+      // 7. If it's a genuine in-role practice question for M2/M3/M6/M8/M9/M10/M11/M12/M13, do NOT intercept
+      if (mod && isRoleplayQuestion(clean, mod)) {
+        return null;
+      }
+
+      // 8. General unmatched question fallback
+      const startsWithQ = /^(what|why|how|when|where|who|which|whose|can you|could you|would you|should i|is it|are you|do you|does|did|will you|tell me about|explain)\b/.test(lower);
+      if (clean.includes("?") || startsWithQ) {
+        return { type: "general_question" };
+      }
+
+      return null;
+    }
+
+    function answerStudentQuestion(rawText, intent, mod, studentName) {
+      const sName = safeText(studentName, "friend");
+      if (!intent) return "";
+
+      if (intent.type === "repeat") {
+        if (!mod || state.phase === "ASK_NAME") {
+          return `Of course, ${sName}! I asked: what is your name so we can begin our spoken English session?`;
+        }
+        return `Of course, ${sName}! Here is the question again: ${mod.prompt(sName)}`;
+      }
+      if (intent.type === "how_to_answer") {
+        if (!mod || state.phase === "ASK_NAME") {
+          return `Just tell me your first name, like "My name is Priya" or "I am Rahul"!`;
+        }
+        return `Here is an easy way to start, ${sName}: ${mod.quickTip} For example: "${mod.modelAnswer}"`;
+      }
+      if (intent.type === "dictionary") {
+        return `"${capitalizeWord(intent.term)}" means: ${intent.entry.def} Example: "${intent.entry.ex}"`;
+      }
+      if (intent.type === "coach_meta") {
+        return intent.answer(sName);
+      }
+      if (intent.type === "faq" || intent.type === "module_faq") {
+        return `${intent.answer}`;
+      }
+      if (mod && state.phase === "MODULE") {
+        return `That's a thoughtful question, ${sName}! I work offline as your spoken English coach, so I focus on helping you practice "${mod.title}". Try tapping Hint or "I don't know" below if you'd like an example answer!`;
+      }
+      return `Great question, ${sName}! I'm an offline spoken English coach. Tell me your first name so we can jump into the 20 soft-skills modules together!`;
+    }
+
+    /*************************************************************************
+     * 6. POLISH CHECK, SPOKEN ACKNOWLEDGMENTS & EVALUATOR
      *************************************************************************/
     window._activeUtterance = [];
     let ttsWatchdogTimer = null;
@@ -2418,48 +2974,61 @@
     /*************************************************************************
      * 7. CHAT RENDERERS (ACKNOWLEDGMENT BUBBLE + FEEDBACK CARD + BEST WAYS)
      *************************************************************************/
+    /**
+     * Appends a Coach Maya message bubble with a Listen replay button
+     * and optionally auto-speaks it.
+     * Also exposed on window so event handlers can always resolve it safely.
+     */
     function addCoachMessage(text, autoSpeak = true) {
-      const clean = safeText(text, "");
-      if (!clean) return;
+      try {
+        const clean = safeText(text, "");
+        if (!clean || !chatFeed) return;
 
-      const row = document.createElement("div");
-      row.className = "msg-row coach";
+        const row = document.createElement("div");
+        row.className = "msg-row coach";
 
-      const bubble = document.createElement("div");
-      bubble.className = "msg-bubble coach";
-      bubble.innerHTML = `
-        <div class="msg-meta">
-          <span class="msg-sender">Coach Maya</span>
-          <button type="button" class="listen-chip">🔊 Listen</button>
-        </div>
-        <div>${escapeHTML(clean)}</div>
-      `;
+        const bubble = document.createElement("div");
+        bubble.className = "msg-bubble coach";
+        bubble.innerHTML = `
+          <div class="msg-meta">
+            <span class="msg-sender">Coach Maya</span>
+            <button type="button" class="listen-chip">🔊 Listen</button>
+          </div>
+          <div>${escapeHTML(clean)}</div>
+        `;
 
-      const listenBtn = bubble.querySelector(".listen-chip");
-      listenBtn.addEventListener("click", () => {
-        stopSpeech();
-        listenBtn.classList.add("speaking");
-        listenBtn.textContent = "🔊 Speaking...";
-        speakText(clean, null, {
-          onEnd: () => {
-            listenBtn.classList.remove("speaking");
-            listenBtn.textContent = "🔊 Listen";
-          },
-          onSilent: () => {
-            listenBtn.classList.remove("speaking");
-            listenBtn.textContent = "🔊 Listen";
-          }
-        });
-      });
+        // Allow replaying this coach message on demand
+        const listenBtn = bubble.querySelector(".listen-chip");
+        if (listenBtn) {
+          listenBtn.addEventListener("click", () => {
+            stopSpeech();
+            listenBtn.classList.add("speaking");
+            listenBtn.textContent = "🔊 Speaking...";
+            speakText(clean, null, {
+              onEnd: () => {
+                listenBtn.classList.remove("speaking");
+                listenBtn.textContent = "🔊 Listen";
+              },
+              onSilent: () => {
+                listenBtn.classList.remove("speaking");
+                listenBtn.textContent = "🔊 Listen";
+              }
+            });
+          });
+        }
 
-      row.appendChild(bubble);
-      chatFeed.appendChild(row);
-      scrollToBottom();
+        row.appendChild(bubble);
+        chatFeed.appendChild(row);
+        scrollToBottom();
 
-      if (autoSpeak) {
-        speakText(clean);
+        if (autoSpeak) {
+          speakText(clean);
+        }
+      } catch (err) {
+        console.error("Failed to render coach message:", err);
       }
     }
+    window.addCoachMessage = addCoachMessage;
 
     function addStudentMessage(text) {
       const row = document.createElement("div");
@@ -2549,6 +3118,331 @@
         } else {
           // Submitted by Send tap: call synchronously inside the tap gesture
           playAck(true);
+        }
+      }
+    }
+
+    /**
+     * FEATURE 1 UI: Visually distinct sky-blue Coach Answer Bubble
+     */
+    function addCoachAnswerBubble(answerText, shouldAutoSpeak, fromMic) {
+      const row = document.createElement("div");
+      row.className = "msg-row coach";
+
+      const bubble = document.createElement("div");
+      bubble.className = "msg-bubble qa-bubble";
+      bubble.innerHTML = `
+        <div class="msg-meta">
+          <span class="msg-sender" style="color:#0369a1;">Coach Maya • Answer</span>
+          <button type="button" class="listen-chip qa-listen-btn">🔊 Listen</button>
+        </div>
+        <span class="qa-badge">💬 Question Answered</span>
+        <div>${escapeHTML(answerText)}</div>
+        <div class="voice-status-line hidden qa-status" style="color:#0369a1;"></div>
+        <button type="button" class="tap-to-hear-btn hidden qa-fallback-btn">🔊 Tap to hear Coach Maya</button>
+        <div class="qa-footer">
+          <span>Whenever you're ready, try answering the module aloud or in the box below!</span>
+          <div class="qa-chip-row">
+            <button type="button" class="qa-action-chip qa-hint-btn">💡 Hint</button>
+            <button type="button" class="qa-action-chip qa-idk-btn">🤷 I don't know / Show Answer</button>
+          </div>
+        </div>
+      `;
+
+      const listenBtn = bubble.querySelector(".qa-listen-btn");
+      const statusLine = bubble.querySelector(".qa-status");
+      const fallbackBtn = bubble.querySelector(".qa-fallback-btn");
+
+      const playAns = (showFallbackIfSilent = true) => {
+        stopSpeech();
+        fallbackBtn.classList.add("hidden");
+        listenBtn.classList.add("speaking");
+        listenBtn.textContent = "🔊 Speaking...";
+        statusLine.classList.remove("hidden");
+        statusLine.textContent = "🔊 Speaking answer...";
+
+        speakText(answerText, null, {
+          onStart: () => {
+            fallbackBtn.classList.add("hidden");
+            listenBtn.classList.add("speaking");
+            listenBtn.textContent = "🔊 Speaking...";
+            statusLine.classList.remove("hidden");
+            statusLine.textContent = "🔊 Speaking answer...";
+          },
+          onEnd: () => {
+            listenBtn.classList.remove("speaking");
+            listenBtn.textContent = "🔊 Listen";
+            statusLine.classList.add("hidden");
+          },
+          onSilent: () => {
+            listenBtn.classList.remove("speaking");
+            listenBtn.textContent = "🔊 Listen";
+            statusLine.classList.add("hidden");
+            if (showFallbackIfSilent) fallbackBtn.classList.remove("hidden");
+          }
+        });
+      };
+
+      listenBtn.addEventListener("click", () => playAns(false));
+      fallbackBtn.addEventListener("click", () => playAns(false));
+      bubble.querySelector(".qa-hint-btn").addEventListener("click", () => {
+        renderHintDrawer();
+        hintDrawer.classList.remove("hidden");
+      });
+      bubble.querySelector(".qa-idk-btn").addEventListener("click", () => {
+        triggerDontKnowHelp("I don't know", false);
+      });
+
+      row.appendChild(bubble);
+      chatFeed.appendChild(row);
+      scrollToBottom();
+
+      if (shouldAutoSpeak) {
+        if (fromMic) {
+          statusLine.classList.remove("hidden");
+          statusLine.textContent = "⏳ Preparing voice...";
+          setTimeout(() => {
+            if ("speechSynthesis" in window) {
+              try { window.speechSynthesis.resume(); } catch (_) {}
+            }
+            playAns(true);
+          }, 350);
+        } else {
+          playAns(true);
+        }
+      }
+    }
+
+    /**
+     * FEATURE 2 UI: Supportive "I Don't Know" Bubble + Coach Help Card (NO Penalty)
+     */
+    function triggerDontKnowHelp(studentText, fromMic = false) {
+      if (state.phase === "ASK_NAME") {
+        addStudentMessage(studentText);
+        const reply = "Ok, no worries! You can just share your first name or a nickname you like—for example, Rajesh or Priya.";
+        addCoachAnswerBubble(reply, state.autoSpeakFeedback, fromMic);
+        return;
+      }
+
+      const mod = MODULES[state.currentModuleIdx];
+      const sName = safeText(state.studentName, "friend");
+      state.guidedIds[mod.id] = true;
+      updateProgressUI();
+
+      addStudentMessage(studentText);
+
+      const spokenMsg = `Ok ${sName}, no worries! Let me help you. For ${mod.title}, here is a simple way you can say it: "${mod.modelAnswer}" Take your time and try saying it back to me in your own words!`;
+
+      // Warm Coach Maya • Help Bubble
+      const row = document.createElement("div");
+      row.className = "msg-row coach";
+      const bubble = document.createElement("div");
+      bubble.className = "msg-bubble help-bubble";
+      bubble.innerHTML = `
+        <div class="msg-meta">
+          <span class="msg-sender" style="color:var(--amber-800);">Coach Maya • Help</span>
+          <button type="button" class="listen-chip help-listen-btn">🔊 Listen</button>
+        </div>
+        <div>${escapeHTML(spokenMsg)}</div>
+        <div class="voice-status-line hidden help-status" style="color:var(--amber-800);"></div>
+        <button type="button" class="tap-to-hear-btn hidden help-fallback-btn">🔊 Tap to hear Coach Maya</button>
+      `;
+
+      const hListenBtn = bubble.querySelector(".help-listen-btn");
+      const hStatus = bubble.querySelector(".help-status");
+      const hFallback = bubble.querySelector(".help-fallback-btn");
+
+      const playHelp = (showFallback = true) => {
+        stopSpeech();
+        hFallback.classList.add("hidden");
+        hListenBtn.classList.add("speaking");
+        hListenBtn.textContent = "🔊 Speaking...";
+        hStatus.classList.remove("hidden");
+        hStatus.textContent = "🔊 Speaking help...";
+
+        speakText(spokenMsg, null, {
+          onStart: () => {
+            hFallback.classList.add("hidden");
+            hListenBtn.classList.add("speaking");
+            hListenBtn.textContent = "🔊 Speaking...";
+            hStatus.classList.remove("hidden");
+            hStatus.textContent = "🔊 Speaking help...";
+          },
+          onEnd: () => {
+            hListenBtn.classList.remove("speaking");
+            hListenBtn.textContent = "🔊 Listen";
+            hStatus.classList.add("hidden");
+          },
+          onSilent: () => {
+            hListenBtn.classList.remove("speaking");
+            hListenBtn.textContent = "🔊 Listen";
+            hStatus.classList.add("hidden");
+            if (showFallback) hFallback.classList.remove("hidden");
+          }
+        });
+      };
+
+      hListenBtn.addEventListener("click", () => playHelp(false));
+      hFallback.addEventListener("click", () => playHelp(false));
+
+      row.appendChild(bubble);
+      chatFeed.appendChild(row);
+
+      // Supportive Coach Help Card (NO numeric /10 score penalty)
+      const card = document.createElement("div");
+      card.className = "help-card";
+
+      const bestWaysHTML = mod.bestWays.map((opt, idx) => `
+        <div class="best-way-item" data-bw-idx="${idx}">
+          <div class="best-way-top">
+            <span class="best-way-style">${escapeHTML(opt.label)}</span>
+            <button type="button" class="listen-chip bw-listen-btn" data-bw-idx="${idx}">🔊 Listen</button>
+          </div>
+          <div class="best-way-text">"${escapeHTML(opt.text)}"</div>
+        </div>
+      `).join("");
+
+      const chipsHTML = mod.vocabChips.map((w) => `
+        <button type="button" class="hint-chip help-vocab-chip" data-word="${escapeHTML(w)}">+ ${escapeHTML(w)}</button>
+      `).join("");
+
+      const isLast = state.currentModuleIdx >= MODULES.length - 1;
+
+      card.innerHTML = `
+        <div class="help-card-header">
+          <span class="help-card-title">🤝 Coach Help — Let's Learn Together</span>
+          <span class="help-no-penalty">No Penalty</span>
+        </div>
+
+        <div class="fb-tip">💡 <strong>Quick Tip:</strong> ${escapeHTML(mod.quickTip)}</div>
+
+        <div class="recommended-box">
+          <div class="recommended-top">
+            <span class="recommended-label">Recommended Answer</span>
+            <button type="button" class="listen-chip rec-listen-btn">🔊 Listen</button>
+          </div>
+          <div class="recommended-text">"${escapeHTML(mod.modelAnswer)}"</div>
+        </div>
+
+        <div class="best-ways-box">
+          <div class="best-ways-header">
+            <span class="best-ways-title">🌟 BEST WAYS TO SAY IT</span>
+            <div class="bw-ctrl-group">
+              <button type="button" class="hear-all-btn">🎧 Hear All 3</button>
+              <button type="button" class="stop-all-btn hidden">■ Stop</button>
+            </div>
+          </div>
+          ${bestWaysHTML}
+        </div>
+
+        <div>
+          <div style="font-size:11px;font-weight:800;color:var(--slate-600);text-transform:uppercase;margin-bottom:4px;">Useful Words &amp; Phrases (tap to add)</div>
+          <div class="hint-chips">${chipsHTML}</div>
+        </div>
+
+        <div class="next-btn-row">
+          <button type="button" class="btn-next-primary help-try-btn">🎤 Try Saying It Now</button>
+          <button type="button" class="btn-next-outline help-next-btn">${isLast ? "🏁 View Summary" : "▶ Next Module"}</button>
+          <button type="button" class="btn-next-outline help-pick-btn">📚 Pick Module</button>
+          <button type="button" class="btn-next-exit help-exit-btn">🚪 Exit Program</button>
+        </div>
+      `;
+
+      const hearAllBtn = card.querySelector(".hear-all-btn");
+      const stopAllBtn = card.querySelector(".stop-all-btn");
+      const resetUI = () => {
+        hearAllBtn.classList.remove("hidden");
+        stopAllBtn.classList.add("hidden");
+        card.querySelectorAll(".best-way-item").forEach((el) => el.classList.remove("playing"));
+        card.querySelectorAll(".bw-listen-btn").forEach((b) => { b.classList.remove("speaking"); b.textContent = "🔊 Listen"; });
+      };
+
+      const recBtn = card.querySelector(".rec-listen-btn");
+      recBtn.addEventListener("click", () => {
+        stopSpeech();
+        resetUI();
+        recBtn.classList.add("speaking");
+        recBtn.textContent = "🔊 Speaking...";
+        speakText(mod.modelAnswer, null, {
+          onEnd: () => { recBtn.classList.remove("speaking"); recBtn.textContent = "🔊 Listen"; },
+          onSilent: () => { recBtn.classList.remove("speaking"); recBtn.textContent = "🔊 Listen"; }
+        });
+      });
+
+      card.querySelectorAll(".bw-listen-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const i = parseInt(btn.dataset.bwIdx, 10);
+          const opt = mod.bestWays[i];
+          if (!opt) return;
+          stopSpeech();
+          resetUI();
+          const itemEl = card.querySelector(`.best-way-item[data-bw-idx="${i}"]`);
+          if (itemEl) itemEl.classList.add("playing");
+          btn.classList.add("speaking");
+          btn.textContent = "🔊 Speaking...";
+          speakText(opt.text, null, { onEnd: resetUI, onSilent: resetUI });
+        });
+      });
+
+      hearAllBtn.addEventListener("click", () => {
+        stopSpeech();
+        resetUI();
+        const myToken = sequentialPlayToken;
+        let step = 0;
+        hearAllBtn.classList.add("hidden");
+        stopAllBtn.classList.remove("hidden");
+        const playNext = () => {
+          if (myToken !== sequentialPlayToken || step >= mod.bestWays.length) { resetUI(); return; }
+          const opt = mod.bestWays[step];
+          card.querySelectorAll(".best-way-item").forEach((el) => el.classList.remove("playing"));
+          const itemEl = card.querySelector(`.best-way-item[data-bw-idx="${step}"]`);
+          if (itemEl) itemEl.classList.add("playing");
+          speakText(`${opt.label}. ${opt.text}`, () => {
+            if (myToken !== sequentialPlayToken) return;
+            step += 1;
+            setTimeout(playNext, 500);
+          });
+        };
+        playNext();
+      });
+
+      stopAllBtn.addEventListener("click", () => { stopSpeech(); resetUI(); });
+
+      card.querySelectorAll(".help-vocab-chip").forEach((chip) => {
+        chip.addEventListener("click", () => {
+          const w = chip.dataset.word || "";
+          userInput.value = userInput.value ? `${userInput.value.trim()} ${w}` : w;
+          userInput.focus();
+        });
+      });
+
+      card.querySelector(".help-try-btn").addEventListener("click", () => {
+        stopSpeech();
+        const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+        if (SR) micBtn.click();
+        else userInput.focus();
+      });
+      card.querySelector(".help-next-btn").addEventListener("click", () => {
+        stopSpeech();
+        if (isLast) openExitSummary();
+        else startModule(state.currentModuleIdx + 1);
+      });
+      card.querySelector(".help-pick-btn").addEventListener("click", () => { stopSpeech(); openModulesPicker(); });
+      card.querySelector(".help-exit-btn").addEventListener("click", () => { stopSpeech(); openExitSummary(); });
+
+      chatFeed.appendChild(card);
+      scrollToBottom();
+
+      if (state.autoSpeakFeedback) {
+        if (fromMic) {
+          hStatus.classList.remove("hidden");
+          hStatus.textContent = "⏳ Preparing voice...";
+          setTimeout(() => {
+            if ("speechSynthesis" in window) { try { window.speechSynthesis.resume(); } catch (_) {} }
+            playHelp(true);
+          }, 350);
+        } else {
+          playHelp(true);
         }
       }
     }
@@ -2781,6 +3675,18 @@
       hintDrawer.classList.toggle("hidden");
     });
 
+    barHintBtn.addEventListener("click", () => {
+      renderHintDrawer();
+      hintDrawer.classList.toggle("hidden");
+    });
+
+    barIdkBtn.addEventListener("click", () => {
+      stopSpeech();
+      clearAutoSend();
+      hideVoiceNotice();
+      triggerDontKnowHelp("I don't know", false);
+    });
+
     function clearAutoSend() {
       if (state.autoSendTimer) {
         clearTimeout(state.autoSendTimer);
@@ -2805,9 +3711,23 @@
       hintDrawer.classList.add("hidden");
       hideVoiceNotice();
 
-      addStudentMessage(text);
+      // PRIORITY 1: Feature 2 ("I don't know" / stuck / help requests)
+      if (detectDontKnow(text)) {
+        triggerDontKnowHelp(text, fromMic);
+        return;
+      }
 
+      // PRIORITY 2: Onboarding Phase (handle Coach/Help questions without leaving onboarding)
       if (state.phase === "ASK_NAME") {
+        const qIntent = detectStudentQuestion(text, null);
+        if (qIntent) {
+          addStudentMessage(text);
+          const reply = answerStudentQuestion(text, qIntent, null, state.studentName || "friend");
+          addCoachAnswerBubble(reply, state.autoSpeakFeedback, fromMic);
+          return;
+        }
+
+        addStudentMessage(text);
         state.studentName = parseStudentName(text);
         updateProgressUI();
         const greet = `Nice to meet you, ${state.studentName}! Let's start with Module 1.`;
@@ -2826,8 +3746,19 @@
         return;
       }
 
+      // PRIORITY 3: Module Phase — check Feature 1 (Student Questions) before scoring
       if (state.phase === "MODULE") {
         const mod = MODULES[state.currentModuleIdx];
+        const qIntent = detectStudentQuestion(text, mod);
+        if (qIntent) {
+          addStudentMessage(text);
+          const reply = answerStudentQuestion(text, qIntent, mod, state.studentName);
+          addCoachAnswerBubble(reply, state.autoSpeakFeedback, fromMic);
+          return;
+        }
+
+        // PRIORITY 4: Normal module evaluation & scoring
+        addStudentMessage(text);
         const result = evaluateResponse(text, mod, state.studentName);
         state.scores[mod.id] = {
           total: result.total,
@@ -2951,6 +3882,7 @@
       moduleList.innerHTML = "";
       MODULES.forEach((mod, idx) => {
         const sc = state.scores[mod.id];
+        const guided = !sc && Boolean(state.guidedIds[mod.id]);
         const btn = document.createElement("button");
         btn.type = "button";
         btn.className = `module-item ${idx === state.currentModuleIdx && state.phase === "MODULE" ? "active" : ""} ${sc ? "done" : ""}`;
@@ -2959,7 +3891,7 @@
             <span class="module-item-num">${escapeHTML(mod.id)}</span>
             <span class="module-item-name">${escapeHTML(mod.title)}</span>
           </div>
-          <span class="module-item-score">${sc ? `✅ ${escapeHTML(sc.total)}/10` : "Start →"}</span>
+          <span class="module-item-score" style="${guided ? "color:var(--amber-800);" : ""}">${sc ? `✅ ${escapeHTML(sc.total)}/10` : guided ? "👀 Help used" : "Start →"}</span>
         `;
         btn.addEventListener("click", () => {
           modulesModal.classList.add("hidden");
@@ -2976,18 +3908,17 @@
       const sName = safeText(state.studentName, "friend");
       const doneKeys = Object.keys(state.scores);
       const count = doneKeys.length;
+      const guidedCount = Object.keys(state.guidedIds).filter((k) => !state.scores[k]).length;
       const avg = count
         ? (doneKeys.reduce((acc, k) => acc + state.scores[k].total, 0) / count).toFixed(1)
         : "--";
 
       exitTitle.textContent = `Great job, ${sName}!`;
       exitSubtitle.textContent = count
-        ? `You completed ${count} soft-skills module${count > 1 ? "s" : ""} today.`
-        : "Thank you for visiting Coach Maya today!";
-      sumCompleted.textContent = `${count}/${MODULES.length}`;
-      sumAverage.textContent = avg === "--" ? "--" : `${avg}/10`;
-      sumBadge.textContent = avg !== "--" && parseFloat(avg) >= 8 ? "🏆" : count > 0 ? "⭐" : "🎯";
-
+        ? `You completed ${count} soft-skills module${count > 1 ? "s" : ""} today${guidedCount ? ` (${guidedCount} guided with help)` : ""}.`
+        : guidedCount
+          ? `You explored ${guidedCount} guided module${guidedCount > 1 ? "s" : ""} with Coach Maya today!`
+          : "Thank you for visiting Coach Maya today!";
       const badges = [];
       if (count >= 1) badges.push("🎤 First Step");
       if (count >= 5) badges.push("🌟 Consistent Learner");
@@ -3017,6 +3948,7 @@
       state.studentName = "";
       state.phase = "ASK_NAME";
       state.scores = {};
+      state.guidedIds = {};
       chatFeed.innerHTML = "";
       updateProgressUI();
     });
@@ -3097,6 +4029,7 @@
       state.studentName = "";
       state.phase = "ASK_NAME";
       state.scores = {};
+      state.guidedIds = {};
 
       startOverlay.classList.add("hidden");
       ttsTroubleshootBanner.classList.add("hidden");
@@ -3106,10 +4039,21 @@
       updateProgressUI();
 
       playTestChime();
-      addCoachMessage(
-        "Hello! Welcome to Coach Maya. Today we will practice spoken English and soft skills together. Before we begin, what is your name?",
-        true
-      );
+      const welcomeMsg =
+        "Hello! Welcome to Coach Maya. Today we will practice spoken English and soft skills together. Before we begin, what is your name?";
+
+      // Guarded lookup prevents an unhandled ReferenceError in wrapped preview scopes
+      try {
+        const coachFn = typeof addCoachMessage === "function" ? addCoachMessage : window.addCoachMessage;
+        if (typeof coachFn === "function") {
+          coachFn(welcomeMsg, true);
+        } else {
+          showVoiceNotice("Unable to display Coach Maya's greeting. Please reload the page.");
+        }
+      } catch (err) {
+        console.error("Failed to start welcome message:", err);
+        showVoiceNotice("Unable to start Coach Maya's greeting. Please reload and try again.");
+      }
     });
 
     // Poll getVoices() every 250ms up to 2.5s for mobile Chrome
